@@ -109,8 +109,8 @@ export const moduleRegistry = {
     audience: "both",
     dependencies: ["customers"],
   },
-  workOrders: {
-    id: "workOrders",
+  "work-orders": {
+    id: "work-orders",
     name: "Órdenes de trabajo",
     domain: "operations",
     description: "Asignación, ejecución y seguimiento de trabajos.",
@@ -208,8 +208,8 @@ export const moduleRegistry = {
     audience: "admin",
     dependencies: [],
   },
-  aiAssistant: {
-    id: "aiAssistant",
+  "ai-assistant": {
+    id: "ai-assistant",
     name: "Asistente de IA",
     domain: "ai",
     description: "Asistencia contextual y automatización con IA.",
