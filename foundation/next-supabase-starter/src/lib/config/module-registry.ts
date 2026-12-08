@@ -33,8 +33,9 @@ export const moduleRegistry = {
     name: "Clientes",
     domain: "commercial",
     description: "Ficha, datos de contacto e historial de clientes.",
-    status: "catalog",
+    status: "available",
     audience: "both",
+    route: "/dashboard/customers",
     dependencies: ["authentication"],
   },
   crm: {
