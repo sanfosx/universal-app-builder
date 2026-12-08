@@ -1,0 +1,8 @@
+{
+  "business":{"name":"Restaurante Demo","industry":"gastronomy","description":"Restaurante con salón, retiro y delivery"},
+  "locale":{"language":"es-AR","currency":"ARS","timezone":"America/Argentina/Buenos_Aires"},
+  "actors":[{"key":"customer","label":"Cliente"},{"key":"staff","label":"Personal"},{"key":"admin","label":"Administrador"}],
+  "modules":["auth","catalog","orders","reservations","delivery","customers","notifications","reports"],
+  "integrations":["email"],
+  "requirements":[{"name":"Pedidos para salón, retiro y delivery","priority":"required"},{"name":"Reservas de mesas","priority":"required"},{"name":"Programa de fidelidad","priority":"future"}]
+}
