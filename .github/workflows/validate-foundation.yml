@@ -1,0 +1,36 @@
+name: Validate Next.js foundation
+
+on:
+  push:
+    paths:
+      - "foundation/next-supabase-starter/**"
+      - ".github/workflows/validate-foundation.yml"
+  pull_request:
+    paths:
+      - "foundation/next-supabase-starter/**"
+      - ".github/workflows/validate-foundation.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: foundation/next-supabase-starter
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: foundation/next-supabase-starter/package.json
+      - name: Install dependencies
+        run: npm install
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
