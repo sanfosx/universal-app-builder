@@ -6,7 +6,7 @@
 - Estados activo, inactivo y prospecto.
 - Archivado lógico.
 - Búsqueda por nombre, empresa, email y teléfono.
-- Filtro por estado, paginación y selector de organización.
+- Filtro por estado, paginación, selector de organización y exportación CSV protegida contra fórmulas maliciosas.
 - Portal de cliente en `/portal/profile` para consultar y modificar sus datos de contacto.
 - Vinculación automática por email con cuentas Supabase Auth verificadas.
 
@@ -51,7 +51,7 @@ El script reproducible está en `supabase/tests/customers_rls.sql`.
 
 Las migraciones se aplicaron al proyecto Supabase `universal-app-builder` en `sa-east-1`. Cada aplicación generada debe ejecutar sus propias migraciones en su propio proyecto Supabase.
 
-## Pendientes fuera del alcance de este módulo
-- Exportación CSV/XLSX.
+## Mejoras futuras
+- Exportación XLSX con formatos y filtros guardados.
 - Vinculación manual de cuentas cliente existentes desde una pantalla administrativa.
-- Pruebas automatizadas con dos cuentas Auth reales independientes.
+- Pruebas E2E con dos cuentas Auth reales independientes; actualmente se ejecutaron pruebas SQL de aislamiento con una sesión superadmin y una identidad no relacionada.
