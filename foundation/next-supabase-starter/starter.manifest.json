@@ -1,0 +1,25 @@
+{
+  "name": "universal-app-foundation",
+  "version": "0.1.0",
+  "framework": "nextjs",
+  "frameworkVersion": "16.5.0",
+  "rendering": "app-router",
+  "language": "typescript",
+  "database": "supabase-postgresql",
+  "authentication": "supabase-auth-ssr",
+  "deployment": "vercel",
+  "features": [
+    "supabase-browser-server-clients",
+    "session-refresh-proxy",
+    "email-password-authentication",
+    "protected-dashboard-route",
+    "health-api",
+    "organization-membership-rls"
+  ],
+  "verification": {
+    "build": "not-run",
+    "typecheck": "not-run",
+    "lint": "not-run",
+    "database-migrations": "not-applied"
+  }
+}
