@@ -1,0 +1,11 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Permission Matrix",
+  "type":"object",
+  "required":["roles"],
+  "properties":{
+    "roles":{"type":"array","items":{"type":"object","required":["key","permissions"],"properties":{"key":{"type":"string"},"label":{"type":"string"},"permissions":{"type":"array","items":{"type":"string"}}},"additionalProperties":false}},
+    "resources":{"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties":false
+}
