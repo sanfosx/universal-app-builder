@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { businessConfig } from "@/config/business";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Universal App Foundation",
-  description: "Base reutilizable para aplicaciones independientes con Next.js y Supabase.",
+  title: businessConfig.business.name,
+  description: businessConfig.business.description,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang={businessConfig.locale.language.split("-")[0]}>
       <body>{children}</body>
     </html>
   );
