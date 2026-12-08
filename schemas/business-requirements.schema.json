@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sanfosx.github.io/universal-app-builder/schemas/business-requirements.schema.json",
+  "title": "Business Requirements",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["business", "locale", "modules", "actors"],
+  "properties": {
+    "business": {"type":"object","required":["name","industry"],"properties":{"name":{"type":"string","minLength":1},"industry":{"type":"string","minLength":1},"description":{"type":"string"},"country":{"type":"string"}}, "additionalProperties":true},
+    "locale": {"type":"object","required":["language","currency","timezone"],"properties":{"language":{"type":"string"},"currency":{"type":"string","pattern":"^[A-Z]{3}$"},"timezone":{"type":"string"}}, "additionalProperties":false},
+    "actors": {"type":"array","items":{"type":"object","required":["key","label"],"properties":{"key":{"type":"string"},"label":{"type":"string"},"description":{"type":"string"}},"additionalProperties":false}},
+    "modules": {"type":"array","items":{"type":"string"},"uniqueItems":true},
+    "integrations": {"type":"array","items":{"type":"string"}},
+    "requirements": {"type":"array","items":{"type":"object","required":["name","priority"],"properties":{"name":{"type":"string"},"priority":{"enum":["required","optional","future"]},"notes":{"type":"string"}},"additionalProperties":false}},
+    "branding": {"type":"object","additionalProperties":true}
+  }
+}
