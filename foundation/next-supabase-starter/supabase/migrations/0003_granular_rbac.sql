@@ -6,7 +6,7 @@ create table if not exists public.organization_role_permissions (
   id uuid primary key default gen_random_uuid(),
   organization_id uuid not null references public.organizations(id) on delete cascade,
   role text not null check (role in ('staff', 'customer')),
-  permission_key text not null check (permission_key ~ '^[a-z][a-z0-9_-]*\\.[a-z][a-z0-9_-]*$'),
+  permission_key text not null check (permission_key ~ '^[a-z][a-z0-9_-]*\.[a-z][a-z0-9_-]*$'),
   created_at timestamptz not null default now(),
   unique (organization_id, role, permission_key)
 );
@@ -74,12 +74,13 @@ begin
   where m.organization_id = p_organization_id
     and m.user_id = (select auth.uid());
 
-  if v_actor_role not in ('owner', 'admin') then
+  if v_actor_role is null or v_actor_role not in ('owner', 'admin') then
     raise exception 'Insufficient permissions' using errcode = '42501';
   end if;
 
-  if p_role not in ('staff', 'customer')
-     or p_permission_key !~ '^[a-z][a-z0-9_-]*\\.[a-z][a-z0-9_-]*$' then
+  if p_role is null or p_role not in ('staff', 'customer')
+     or p_permission_key is null
+     or p_permission_key !~ '^[a-z][a-z0-9_-]*\.[a-z][a-z0-9_-]*$' then
     raise exception 'Invalid role or permission key' using errcode = '22023';
   end if;
 
