@@ -1,8 +1,8 @@
 {
   "name": "universal-app-foundation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "framework": "nextjs",
-  "frameworkVersion": "16.5.0",
+  "frameworkVersion": "16.5",
   "rendering": "app-router",
   "language": "typescript",
   "database": "supabase-postgresql",
@@ -14,12 +14,16 @@
     "email-password-authentication",
     "protected-dashboard-route",
     "health-api",
-    "organization-membership-rls"
+    "organization-membership-rls",
+    "zod-business-configuration",
+    "typed-module-registry",
+    "module-dependency-validation",
+    "configuration-driven-dashboard"
   ],
   "verification": {
-    "build": "not-run",
-    "typecheck": "not-run",
-    "lint": "not-run",
-    "database-migrations": "not-applied"
+    "build": "pending-ci",
+    "typecheck": "pending-ci",
+    "lint": "pending-ci",
+    "database-migrations": "applied-to-reference-project"
   }
 }
