@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { archiveCustomer, createCustomer, updateCustomer } from "./actions";
 
 type Customer = {
@@ -13,14 +13,14 @@ type Organization = { id: string; name: string };
 
 export function CustomersManager({
   customers, organizations, organizationId, total, page, pageSize, query, status,
-  canCreate, canUpdate, error,
+  canCreate, canUpdate, error, searchState,
 }: {
   customers: Customer[]; organizations: Organization[]; organizationId: string;
   total: number; page: number; pageSize: number; query: string; status: string;
-  canCreate: boolean; canUpdate: boolean; error?: string;
+  canCreate: boolean; canUpdate: boolean; error?: string; searchState: string;
 }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
+
   const [term, setTerm] = useState(query);
   const pages = Math.max(1, Math.ceil(total / pageSize));
   const visibleRange = useMemo(() => ({
@@ -29,7 +29,7 @@ export function CustomersManager({
   }), [page, pageSize, total]);
 
   function navigate(next: Record<string, string>) {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchState);
     for (const [key, value] of Object.entries(next)) {
       if (value) params.set(key, value); else params.delete(key);
     }
