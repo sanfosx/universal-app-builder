@@ -18,10 +18,9 @@ export async function updateSession(request: NextRequest) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
         cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-        for (const header of ["cache-control", "expires", "pragma"]) {
-          const value = headers?.get(header);
-          if (value) response.headers.set(header, value);
-        }
+        Object.entries(headers).forEach(([header, value]) => {
+          response.headers.set(header, value);
+        });
       },
     },
   });
