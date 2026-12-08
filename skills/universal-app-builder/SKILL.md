@@ -31,13 +31,21 @@ Si hay contradicciones, no las resuelvas silenciosamente: informa el conflicto y
 - Distingue obligatorio, opcional y futuro.
 - Formula solo preguntas que bloqueen decisiones importantes.
 
-### 3. Diseño
+### 3. Configuración declarativa
+- Consulta `docs/BUSINESS_CONFIGURATION.md`.
+- Genera una configuración propia en `src/config/business.ts`.
+- Valida identidad, país, idioma, moneda, zona horaria, actores y módulos con el esquema Zod.
+- Comprueba las dependencias entre módulos.
+- Distingue módulos implementados de módulos que solo están en catálogo.
+- Nunca actives en producción una función que no tenga código, persistencia, permisos, pruebas y criterios de aceptación.
+
+### 4. Diseño
 - Define experiencias pública, cliente y administración.
 - Propón módulos y límites de dominio.
 - Diseña modelo de datos, APIs, estados, permisos y RLS.
 - Registra decisiones y riesgos.
 
-### 4. Aprobación humana
+### 5. Aprobación humana
 Solicita aprobación antes de:
 - Eliminar o transformar datos.
 - Cambiar autenticación, autorización o políticas RLS.
@@ -46,7 +54,7 @@ Solicita aprobación antes de:
 - Ejecutar migraciones destructivas.
 - Desplegar a producción o cambiar DNS/dominios.
 
-### 5. Implementación
+### 6. Implementación
 - Trabaja por etapas pequeñas y verificables.
 - Reutiliza componentes y patrones sin forzar modelos comerciales genéricos.
 - Valida en servidor.
@@ -54,13 +62,13 @@ Solicita aprobación antes de:
 - Implementa persistencia real y manejo de errores.
 - No dejes placeholders que aparenten ser funciones terminadas.
 
-### 6. Verificación
+### 7. Verificación
 - Ejecuta lint, typecheck, tests y build disponibles.
 - Agrega pruebas faltantes para operaciones críticas.
 - Verifica RLS, permisos y aislamiento.
 - Informa exactamente qué se ejecutó y qué no.
 
-### 7. Entrega
+### 8. Entrega
 Usa el formato de informe definido en `docs/DELIVERY_REPORT.md`. Actualiza documentación, changelog y pendientes relevantes.
 
 ## Modo híbrido
