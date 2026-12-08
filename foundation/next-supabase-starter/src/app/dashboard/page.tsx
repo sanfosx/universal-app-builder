@@ -77,6 +77,12 @@ export default async function DashboardPage() {
         </div>
       </section>
 
+      <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 className="font-semibold text-slate-900">Accesos rápidos</h2>
+        <p className="mt-2 text-sm text-slate-600">Administrá los datos principales de tu negocio.</p>
+        <a href="/dashboard/customers" className="mt-4 inline-flex rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">Gestionar clientes</a>
+      </section>
+
       <section className="mt-10 rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
         <h2 className="font-semibold text-slate-900">Motor de configuración activo</h2>
         <p className="mt-2 text-sm leading-6 text-slate-700">
