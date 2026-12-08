@@ -1,0 +1,8 @@
+{
+  "business":{"name":"Barbería Demo","industry":"barbershop","description":"Barbería con turnos por profesional y servicio"},
+  "locale":{"language":"es-AR","currency":"ARS","timezone":"America/Argentina/Buenos_Aires"},
+  "actors":[{"key":"customer","label":"Cliente"},{"key":"barber","label":"Barbero"},{"key":"admin","label":"Administrador"}],
+  "modules":["auth","services","professionals","availability","bookings","customers","notifications","reports"],
+  "integrations":["email","calendar"],
+  "requirements":[{"name":"Reserva y reprogramación de turnos","priority":"required"},{"name":"Prevención de doble reserva","priority":"required"},{"name":"Pagos online","priority":"optional"}]
+}
