@@ -82,6 +82,7 @@ export function CustomersManager({
           <div className="flex flex-wrap gap-2">
             <input value={term} onChange={(event) => setTerm(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") navigate({ q: term }); }} placeholder="Buscar por nombre, email o teléfono" className="min-w-64 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             <button onClick={() => navigate({ q: term })} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium">Buscar</button>
+            <a href={`/dashboard/customers/export?organizationId=${organizationId}&q=${encodeURIComponent(query)}&status=${status}`} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50">Exportar CSV</a>
             <select value={status} onChange={(event) => navigate({ status: event.target.value })} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
               <option value="">Todos los estados</option><option value="active">Activos</option><option value="lead">Prospectos</option><option value="inactive">Inactivos</option>
             </select>
