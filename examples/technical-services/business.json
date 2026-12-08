@@ -1,0 +1,8 @@
+{
+  "business":{"name":"Servicio Técnico Demo","industry":"technical-services","description":"Recepción, diagnóstico y reparación de equipos"},
+  "locale":{"language":"es-AR","currency":"ARS","timezone":"America/Argentina/Buenos_Aires"},
+  "actors":[{"key":"customer","label":"Cliente"},{"key":"technician","label":"Técnico"},{"key":"admin","label":"Administrador"}],
+  "modules":["auth","customers","service-requests","work-orders","quotes","inventory","notifications","reports"],
+  "integrations":["email"],
+  "requirements":[{"name":"Seguimiento de solicitudes por estado","priority":"required"},{"name":"Presupuestos con aprobación del cliente","priority":"required"},{"name":"Gestión de stock de repuestos","priority":"optional"}]
+}
