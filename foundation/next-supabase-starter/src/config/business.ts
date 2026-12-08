@@ -30,5 +30,5 @@ export const businessConfig = parseBusinessConfig({
     { key: "staff", label: "Personal", audience: "internal" },
     { key: "customer", label: "Cliente", audience: "customer" },
   ],
-  modules: ["authentication", "dashboard"],
+  modules: ["authentication", "dashboard", "customers"],
 });
