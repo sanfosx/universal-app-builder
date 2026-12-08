@@ -38,5 +38,6 @@ export default async function CustomersPage({ searchParams }: { searchParams: Se
   if (query) request = request.or(`first_name.ilike.%${query}%,last_name.ilike.%${query}%,company_name.ilike.%${query}%,email.ilike.%${query}%,phone.ilike.%${query}%`);
   const { data, count, error } = await request.range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
 
-  return <CustomersManager customers={data ?? []} organizations={organizations} organizationId={organization.id} total={count ?? 0} page={page} pageSize={PAGE_SIZE} query={params.q ?? ""} status={status} canCreate={canCreate} canUpdate={canUpdate} error={error ? "No se pudo cargar el directorio." : undefined} />;
+  const searchState = new URLSearchParams({ org: organization.id, q: params.q ?? "", status, page: String(page) }).toString();
+  return <CustomersManager customers={data ?? []} organizations={organizations} organizationId={organization.id} total={count ?? 0} page={page} pageSize={PAGE_SIZE} query={params.q ?? ""} status={status} canCreate={canCreate} canUpdate={canUpdate} searchState={searchState} error={error ? "No se pudo cargar el directorio." : undefined} />;
 }
