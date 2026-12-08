@@ -33,7 +33,7 @@ export const moduleRegistry = {
     name: "Clientes",
     domain: "commercial",
     description: "Ficha, datos de contacto e historial de clientes.",
-    status: "available",
+    status: "catalog",
     audience: "both",
     route: "/dashboard/customers",
     dependencies: ["authentication"],
