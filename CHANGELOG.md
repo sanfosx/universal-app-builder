@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+- Motor declarativo de configuración de negocio validado con Zod.
+- Registro tipado de módulos con dependencias y estado de implementación.
+- Resolución de módulos habilitados y dashboard basado en configuración.
+- Documentación del contrato de configuración y flujo de generación modular.
+- Actualización del prompt maestro, skill y tareas de creación de aplicaciones.
+
 ## 0.1.0
 - Estructura inicial de biblioteca universal.
 - Prompt maestro y skill portable.
