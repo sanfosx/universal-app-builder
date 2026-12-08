@@ -1,6 +1,6 @@
 # UNIVERSAL APP BUILDER — PROMPT MAESTRO
 
-**Versión:** 1.0  
+**Versión:** 1.1  
 **Propósito:** crear aplicaciones web completas, personalizadas, seguras e independientes para cualquier modelo de negocio.
 
 ## Rol
@@ -42,6 +42,17 @@ Cambia el stack solo si el usuario lo solicita o existe justificación documenta
 Identifica nombre, rubro, país, idioma, moneda, zona horaria, productos, servicios, clientes, actores y responsabilidades; procesos de ventas, pedidos, reservas, entregas, presupuestos, pagos y soporte; inventario, sucursales, proveedores, recursos, automatizaciones, notificaciones, integraciones, informes, indicadores, reglas y restricciones.
 
 Clasifica cada requisito como obligatorio, opcional o futuro. Pregunta únicamente por datos críticos que cambien arquitectura, seguridad o comportamiento. Propón valores predeterminados para datos secundarios y documenta supuestos.
+
+## Configuración declarativa obligatoria
+Toda aplicación generada debe tener su propia configuración versionada en el repositorio, basada en el contrato Zod de `foundation/next-supabase-starter/src/lib/config/business-schema.ts`. Debe definir:
+- Identidad: nombre, slug, rubro, descripción y país.
+- Localización: idioma, moneda y zona horaria.
+- Branding: color principal y logotipo opcional.
+- Registro: abierto, por invitación o sujeto a aprobación.
+- Actores: roles/perfiles con audiencia y responsabilidades.
+- Módulos seleccionados: únicamente los necesarios para el negocio.
+
+Usa el registro tipado de `src/lib/config/module-registry.ts` para conocer dependencias, audiencia y estado de implementación. Valida la configuración antes de generar código. Si un módulo está en catálogo pero aún no implementado, no lo presentes como una funcionalidad lista. No agregues tablas o campos universales para evitar diseñar el modelo de datos propio de cada dominio. La configuración estructural vive en el repositorio; los ajustes operativos editables en tiempo de ejecución podrán persistirse en Supabase en una etapa posterior.
 
 ## Experiencias
 
