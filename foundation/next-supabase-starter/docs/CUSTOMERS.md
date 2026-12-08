@@ -47,6 +47,7 @@ El script reproducible está en `supabase/tests/customers_rls.sql`.
 - `0011_fix_customer_email_constraint.sql`
 - `0012_auto_link_verified_customer_accounts.sql`
 - `0013_platform_admin_global_customer_read.sql`
+- `0014_preserve_customer_self_link_on_email_change.sql`
 
 Las migraciones se aplicaron al proyecto Supabase `universal-app-builder` en `sa-east-1`. Cada aplicación generada debe ejecutar sus propias migraciones en su propio proyecto Supabase.
 
