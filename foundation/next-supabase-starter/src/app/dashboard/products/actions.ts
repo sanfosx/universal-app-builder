@@ -61,6 +61,19 @@ function parse(formData: FormData) {
   return result.data;
 }
 
+export async function createProductCategory(formData: FormData) {
+  const organizationId = value(formData, "organizationId");
+  const name = value(formData, "name").trim().slice(0, 80);
+  if (!/^[0-9a-f-]{36}$/i.test(organizationId) || !name) throw new Error("Categoría inválida.");
+  const { supabase, user } = await requireUser();
+  await requireOrganizationPermission(organizationId, "products.create");
+  const slug = name.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const { error } = await supabase.from("product_categories").insert({ organization_id: organizationId, name, slug, created_by: user.id });
+  if (error) throw new Error(error.code === "23505" ? "Ya existe esa categoría." : "No se pudo crear la categoría.");
+  revalidatePath("/dashboard/products");
+  redirect("/dashboard/products");
+}
+
 export async function createProduct(formData: FormData) {
   const input = parse(formData);
   const { supabase, user } = await requireUser();
