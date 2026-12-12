@@ -30,6 +30,7 @@ export async function issueSale(formData: FormData) {
   if (error || !saleId) throw new Error("No se pudo emitir la venta. Verificá que el pedido esté confirmado y no tenga una venta previa.");
 
   revalidatePath("/dashboard/sales");
+  revalidatePath("/dashboard/orders");
   revalidatePath("/dashboard/payments");
   redirect(`/dashboard/sales?org=${parsed.data.organizationId}&created=${saleId}`);
 }
