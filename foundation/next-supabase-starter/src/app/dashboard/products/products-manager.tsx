@@ -1,0 +1,87 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { archiveProduct, createProduct, updateProduct, createProductCategory } from "./actions";
+
+type Category = { id: string; name: string };
+type Product = {
+  id: string; name: string; slug: string; product_type: "physical" | "digital"; description: string | null;
+  sku: string | null; barcode: string | null; price: number; cost: number | null; tax_rate: number;
+  discount_rate: number; image_url: string | null; status: "active" | "inactive"; is_published: boolean;
+  is_featured: boolean; category_id: string | null; created_at: string;
+};
+type Organization = { id: string; name: string };
+
+const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm";
+
+function ProductFields({ product, categories }: { product?: Product; categories: Category[] }) {
+  return <>
+    <label className="grid gap-1 text-sm font-medium">Nombre<input required name="name" maxLength={160} defaultValue={product?.name ?? ""} className={field} /></label>
+    <label className="grid gap-1 text-sm font-medium">Categoría<select name="categoryId" defaultValue={product?.category_id ?? ""} className={field}><option value="">Sin categoría</option>{categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+    <label className="grid gap-1 text-sm font-medium">Tipo<select name="productType" defaultValue={product?.product_type ?? "physical"} className={field}><option value="physical">Físico</option><option value="digital">Digital</option></select></label>
+    <label className="grid gap-1 text-sm font-medium">SKU<input name="sku" maxLength={80} defaultValue={product?.sku ?? ""} className={field} /></label>
+    <label className="grid gap-1 text-sm font-medium">Código de barras<input name="barcode" maxLength={80} defaultValue={product?.barcode ?? ""} className={field} /></label>
+    <label className="grid gap-1 text-sm font-medium">Precio<input required name="price" type="number" min="0" step="0.01" defaultValue={product?.price ?? 0} className={field} /></label>
+    <label className="grid gap-1 text-sm font-medium">Costo<input name="cost" type="number" min="0" step="0.01" defaultValue={product?.cost ?? ""} className={field} /></label>
+    <label className="grid gap-1 text-sm font-medium">Impuesto (%)<input name="taxRate" type="number" min="0" max="100" step="0.01" defaultValue={product?.tax_rate ?? 0} className={field} /></label>
+    <label className="grid gap-1 text-sm font-medium">Descuento (%)<input name="discountRate" type="number" min="0" max="100" step="0.01" defaultValue={product?.discount_rate ?? 0} className={field} /></label>
+    <label className="grid gap-1 text-sm font-medium md:col-span-2">URL de imagen<input name="imageUrl" type="url" maxLength={2048} defaultValue={product?.image_url ?? ""} placeholder="https://..." className={field} /></label>
+    <label className="grid gap-1 text-sm font-medium md:col-span-2">Descripción<textarea name="description" maxLength={5000} rows={3} defaultValue={product?.description ?? ""} className={field} /></label>
+    <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isPublished" value="true" defaultChecked={product?.is_published ?? false} /> Publicado en catálogo</label>
+    <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isFeatured" value="true" defaultChecked={product?.is_featured ?? false} /> Destacado</label>
+    <label className="grid gap-1 text-sm font-medium">Estado<select name="status" defaultValue={product?.status ?? "active"} className={field}><option value="active">Activo</option><option value="inactive">Inactivo</option></select></label>
+  </>;
+}
+
+export function ProductsManager({ products, categories, organizations, organizationId, canCreate, canUpdate, canDelete, query, status, category, error }: {
+  products: Product[]; categories: Category[]; organizations: Organization[]; organizationId: string;
+  canCreate: boolean; canUpdate: boolean; canDelete: boolean; query: string; status: string; category: string; error?: string;
+}) {
+  const router = useRouter();
+  const [term, setTerm] = useState(query);
+  function navigate(next: Record<string, string>) {
+    const params = new URLSearchParams({ org: organizationId, q: query, status, category });
+    for (const [key, value] of Object.entries(next)) value ? params.set(key, value) : params.delete(key);
+    router.push(`/dashboard/products?${params.toString()}`);
+  }
+
+  return <main className="mx-auto min-h-screen max-w-6xl px-6 py-10">
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <div><a href="/dashboard" className="text-sm font-medium text-blue-700 hover:underline">← Panel</a><h1 className="mt-3 text-3xl font-semibold tracking-tight">Productos</h1><p className="mt-2 text-slate-600">Catálogo, precios y publicación de productos.</p></div>
+      <p className="text-sm text-slate-500">{products.length} productos</p>
+    </header>
+
+    {organizations.length > 1 && <label className="mb-6 grid max-w-sm gap-1 text-sm font-medium">Organización<select value={organizationId} onChange={(e) => navigate({ org: e.target.value })} className={field}>{organizations.map((org) => <option key={org.id} value={org.id}>{org.name}</option>)}</select></label>}
+
+    {canCreate && <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-6">
+      <h2 className="text-lg font-semibold">Nuevo producto</h2>
+      <form action={createProduct} className="mt-5 grid gap-4 md:grid-cols-2">
+        <input type="hidden" name="organizationId" value={organizationId} />
+        <ProductFields categories={categories} />
+        <button className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 md:col-span-2">Guardar producto</button>
+      </form>
+    </section>}
+
+    {canCreate && <section className="mb-8 rounded-2xl border border-slate-200 p-5">
+      <h2 className="font-semibold">Categorías</h2>
+      <p className="mt-1 text-sm text-slate-500">{categories.length ? categories.map((item) => item.name).join(" · ") : "Todavía no hay categorías."}</p>
+      <form action={createProductCategory} className="mt-4 flex flex-wrap gap-2"><input type="hidden" name="organizationId" value={organizationId}/><input name="name" required maxLength={80} placeholder="Nueva categoría" className="min-w-60 rounded-lg border border-slate-300 px-3 py-2 text-sm"/><button className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium">Crear categoría</button></form>
+    </section>}
+
+    <section>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><h2 className="text-lg font-semibold">Listado</h2><div className="flex flex-wrap gap-2">
+        <input value={term} onChange={(e) => setTerm(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") navigate({ q: term }); }} placeholder="Buscar nombre o SKU" className="rounded-lg border border-slate-300 px-3 py-2 text-sm"/>
+        <button onClick={() => navigate({ q: term })} className="rounded-lg border border-slate-300 px-4 py-2 text-sm">Buscar</button>
+        <select value={status} onChange={(e) => navigate({ status: e.target.value })} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><option value="">Todos</option><option value="active">Activos</option><option value="inactive">Inactivos</option></select>
+        <select value={category} onChange={(e) => navigate({ category: e.target.value })} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"><option value="">Todas las categorías</option>{categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
+      </div></div>
+      {error ? <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p> : products.length === 0 ? <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center"><h3 className="font-semibold">No hay productos</h3><p className="mt-2 text-sm text-slate-500">Agregá el primer producto o modificá los filtros.</p></div> :
+        <div className="grid gap-4 md:grid-cols-2">{products.map((product) => <article key={product.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="flex gap-4">{product.image_url ? <img src={product.image_url} alt={product.name} className="h-20 w-20 rounded-lg object-cover"/> : <div className="flex h-20 w-20 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-400">Sin imagen</div>}<div className="min-w-0 flex-1"><h3 className="font-semibold">{product.name}</h3><p className="mt-1 text-sm text-slate-500">{product.sku ?? "Sin SKU"} · {product.product_type === "physical" ? "Físico" : "Digital"}</p><p className="mt-2 font-semibold">{new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" }).format(Number(product.price))}</p><p className="text-xs text-slate-500">{product.is_published ? "Publicado" : "No publicado"} · {product.status === "active" ? "Activo" : "Inactivo"}</p></div></div>
+          {canUpdate && <form action={updateProduct} className="mt-5 grid gap-3 border-t border-slate-100 pt-4 md:grid-cols-2"><input type="hidden" name="organizationId" value={organizationId}/><input type="hidden" name="productId" value={product.id}/><ProductFields product={product} categories={categories}/><button className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium md:col-span-2">Guardar cambios</button></form>}
+          {canDelete && <form action={archiveProduct} className="mt-3"><input type="hidden" name="organizationId" value={organizationId}/><input type="hidden" name="productId" value={product.id}/><button className="text-sm font-medium text-red-700 hover:underline">Archivar producto</button></form>}
+        </article>)}</div>}
+    </section>
+  </main>;
+}
