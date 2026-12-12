@@ -41,7 +41,9 @@ Una venta es un registro comercial. **No es una factura fiscal ni un comprobante
 6. Los movimientos pendientes no alteran el saldo hasta su confirmación.
 7. La anulación requiere saldo neto cero y ausencia de pagos pendientes.
 8. Una vez confirmada una transacción, no se edita ni elimina: se registra un movimiento compensatorio.
-9. La primera versión solo registra movimientos manuales. Un movimiento marcado como confirmado representa dinero efectivamente recibido o devuelto fuera de la aplicación.
+9. El campo histórico `orders.payment_status` se sincroniza desde el libro de pagos; al emitir una venta, se bloquea la edición manual del estado de pago del pedido.
+10. Los pedidos con un estado de pago manual previo distinto de `unpaid` requieren conciliación antes de emitir una venta.
+11. La primera versión solo registra movimientos manuales. Un movimiento marcado como confirmado representa dinero efectivamente recibido o devuelto fuera de la aplicación.
 
 ## Seguridad
 
@@ -75,7 +77,7 @@ Las pasarelas requieren seleccionar proveedor, configurar credenciales como secr
 - Migración `sales_payments_module` aplicada al proyecto Supabase dedicado.
 - Cuatro tablas con RLS y políticas de lectura.
 - RPC de emisión, anulación, registro y transición de pago: ejecución denegada a `anon` y permitida a `authenticated`.
-- Smoke test SQL con rollback: emisión idempotente, snapshots, pagos parciales, aprobación de pendientes, reembolsos, resumen de saldo, anulación y rollback de stock del pedido.
+- Smoke test SQL con rollback: emisión idempotente, snapshots, pagos parciales, aprobación de pendientes, reembolsos, resumen de saldo, sincronización del estado de pago del pedido, bloqueo de actualización manual, anulación y rollback de stock.
 - Prueba RLS con identidad no miembro: cero filas visibles en ventas, artículos, pagos y vista de resumen.
 - Los tests no dejaron ventas ni pagos persistidos.
 - GitHub Actions run `48961466605`: lint, typecheck y build de producción correctos.
