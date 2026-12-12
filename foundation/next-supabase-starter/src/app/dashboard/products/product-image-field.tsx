@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 
 const allowed = ["image/jpeg", "image/png", "image/webp", "image/avif"];
@@ -48,7 +49,7 @@ export function ProductImageField({ organizationId, defaultValue = "" }: { organ
         {pending && <span className="text-sm text-slate-500">Procesando…</span>}
       </div>
       {message && <p aria-live="polite" className="text-xs text-slate-500">{message}</p>}
-      {url && <img src={url} alt="Vista previa del producto" className="h-24 w-24 rounded-lg border border-slate-200 object-cover" />}
+      {url && <Image src={url} alt="Vista previa del producto" width={96} height={96} unoptimized className="h-24 w-24 rounded-lg border border-slate-200 object-cover" />}
     </div>
   );
 }
