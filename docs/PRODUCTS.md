@@ -1,37 +1,67 @@
 # Módulo Productos
 
-## Alcance implementado
-- Catálogo por organización con aislamiento RLS.
-- Categorías con nombre y slug únicos por organización.
+<badge>Disponible en la foundation</badge>
+
+## Funcionalidad incluida
+
+- Catálogo administrativo por organización con aislamiento RLS.
+- Categorías: alta, edición y desactivación lógica.
 - Productos físicos y digitales.
-- Nombre, descripción, SKU, código de barras, categoría e imagen por URL.
-- Precio, costo, tasa impositiva y descuento con NUMERIC.
+- Datos comerciales: nombre, descripción, SKU, código de barras, categoría, precio, costo, impuesto y descuento.
 - Estado activo/inactivo, publicación y destacado.
+- Variantes por producto con SKU, atributos JSON, precio alternativo y stock.
+- Imágenes: URL externa o carga directa al bucket Supabase Storage.
+- Archivado lógico de productos.
 - Búsqueda por nombre/SKU/código de barras y filtros por estado/categoría.
-- Archivado lógico.
-- Bucket público `product-images` con escritura y borrado limitados por organización y permiso.
+- Catálogo público en `/catalog/{organizationSlug}`; solo muestra productos activos, publicados y no archivados.
+- Moneda de presentación configurable mediante `NEXT_PUBLIC_DEFAULT_CURRENCY` (por defecto ARS).
+
+## Rutas
+
+- Administración: `/dashboard/products`
+- Catálogo público: `/catalog/{organizationSlug}`
+
+## Migraciones
+
+1. `0015_products_module.sql`: categorías, productos, variantes, RLS y Storage.
+2. `0016_public_products_catalog.sql`: lectura pública filtrada por publicación.
+3. `0017_harden_public_product_catalog.sql`: permisos de columnas públicas e índices.
 
 ## Permisos
+
 - `products.read`
 - `products.create`
 - `products.update`
 - `products.delete`
 
-Los roles owner/admin heredan permisos desde RBAC. Otros roles requieren permisos explícitos por organización.
+Los roles owner/admin heredan todos los permisos. Staff/customer requieren permisos explícitos por organización. Las acciones del servidor vuelven a validar permisos y RLS aplica como segunda barrera.
 
-## Rutas
-- `/dashboard/products`
+## Seguridad de Storage y catálogo
 
-## Migración
-- `supabase/migrations/0015_products_module.sql`
+- Bucket `product-images` público solo para descarga de imágenes.
+- Carga, actualización y borrado de objetos limitados a la carpeta UUID de la organización y al permiso `products.update`.
+- El rol anon solo puede leer las columnas necesarias para el catálogo público.
+- Se verificó que anon no puede leer `cost` ni `created_by`.
+- La política pública solo permite productos publicados, activos y no archivados.
 
-## Pendiente antes de declarar disponible
-- Aplicar la migración al proyecto Supabase dedicado y verificar RLS en vivo.
-- Ejecutar pruebas de aislamiento entre organizaciones.
-- Completar carga de archivos desde la interfaz (el formulario actual acepta URL de imagen; el bucket ya está preparado).
-- CRUD completo de categorías.
-- Variantes y atributos de productos.
-- Portal público de catálogo y filtros públicos.
-- Pruebas automatizadas unitarias, integración y E2E.
+## Verificaciones realizadas en Supabase
 
-No activar `products` como módulo disponible hasta completar estas verificaciones.
+Proyecto dedicado: `osupgswxdsskeqgdvbjp`.
+
+- Tablas creadas: `product_categories`, `products`, `product_variants`.
+- RLS habilitado y políticas SELECT/INSERT/UPDATE/DELETE comprobadas.
+- Owner de la organización demo: 3 productos visibles.
+- Usuario autenticado externo: solo 2 productos publicados visibles; el producto borrador no se filtra.
+- Rol anon: 2 productos publicados visibles.
+- El rol anon no tiene permiso de lectura sobre costo ni creador.
+- Datos demo: 2 categorías, 3 productos y 1 variante.
+
+## Validación de código y despliegue
+
+- GitHub Actions: lint, typecheck y build de producción completados correctamente en el commit `8e8551bea16616245fc940ffd6521b1e825e015e`.
+- Los cambios posteriores alinean el botón de archivado con el permiso de actualización y eliminan el permiso de borrado no utilizado; deben pasar la siguiente ejecución de CI antes de considerar cerrada la entrega.
+- No se ejecutó todavía una prueba E2E de navegador con una sesión real; la autorización se comprobó mediante consultas SQL con roles y claims simulados en transacciones aisladas.
+
+## Criterios de aceptación
+
+El módulo puede habilitarse para uso administrativo y catálogo público. Antes de liberar una aplicación de negocio real, ejecutar además una prueba E2E de registro/edición/carga de imagen/publicación y validar los permisos del rol staff/customer que se definan para esa aplicación.
