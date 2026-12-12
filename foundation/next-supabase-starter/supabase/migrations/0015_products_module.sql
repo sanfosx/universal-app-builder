@@ -38,7 +38,8 @@ create table public.products (
   archived_at timestamptz,
   constraint products_category_same_org foreign key (organization_id, category_id)
     references public.product_categories(organization_id, id),
-  unique (organization_id, slug)
+  unique (organization_id, slug),
+  unique (organization_id, id)
 );
 
 create table public.product_variants (
