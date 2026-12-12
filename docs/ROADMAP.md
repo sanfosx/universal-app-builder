@@ -53,4 +53,4 @@
 - [ ] Publicación estable 1.0.
 
 ## Siguiente prioridad
-Pedidos integrado en `main`; migración, smoke test SQL, RLS, CI y preview READY validados. La prueba autenticada de navegador queda pendiente por Deployment Protection. Ventas y libro de pagos manual implementados en `feature/sales-payments`; migración, smoke test SQL y CI validados. Preview bloqueado temporalmente por cuota diaria de Vercel (HTTP 402); E2E autenticado pendiente. Pasarelas online y webhooks requieren seleccionar proveedor y configurar credenciales.
+Pedidos integrado en `main` (PR #1); migración, smoke test SQL, RLS, CI y preview READY validados. Producción aún apunta al commit anterior porque Vercel bloqueó el nuevo deployment por cuota diaria; prueba autenticada de navegador pendiente por Deployment Protection. Ventas y libro de pagos manual implementados en `feature/sales-payments`; migración, smoke test SQL y CI validados. Preview bloqueado temporalmente por cuota diaria de Vercel (HTTP 402); E2E autenticado pendiente. Pasarelas online y webhooks requieren seleccionar proveedor y configurar credenciales.
