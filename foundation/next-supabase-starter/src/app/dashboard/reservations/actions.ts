@@ -118,7 +118,7 @@ export async function updateReservationStatus(formData: FormData) {
   const {supabase}=await requireUser();
   await requireOrganizationPermission(organizationId,"reservations.update");
   const {error}=await supabase.from("reservations").update({
-    status,hold_expires_at:status==="confirmed"?null:undefined,
+    status,hold_expires_at:null,
   }).eq("id",reservationId).eq("organization_id",organizationId);
   if(error) throw new Error("No se pudo actualizar la reserva.");
   revalidatePath("/dashboard/reservations"); redirect("/dashboard/reservations");
