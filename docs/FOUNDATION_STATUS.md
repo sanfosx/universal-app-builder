@@ -34,8 +34,8 @@ Ubicación: `foundation/next-supabase-starter/`
 - `/dashboard/products`
 - `/dashboard/services`
 - `/dashboard/reservations`
-- `/dashboard/orders` (rama de trabajo)
-- `/portal/orders` (rama de trabajo)
+- `/dashboard/orders`
+- `/portal/orders`
 - `/book/{organizationSlug}`
 - `/booking/manage?token={token}`
 - `/catalog/{organizationSlug}`
