@@ -24,6 +24,7 @@
 - `supabase/migrations/0018_services_module.sql`: tablas, RBAC, RLS, Storage y catálogo público.
 - `0019_secure_public_catalog_policy_helpers.sql`: funciones booleanas seguras para las políticas públicas de organizaciones y categorías.
 - `0020_remove_legacy_services_org_policy.sql`: elimina una política redundante que requería permisos de tabla completos.
+- `0021_move_public_catalog_helpers_private.sql`: mueve los predicados internos al esquema privado y reduce la superficie RPC pública.
 
 ## Permisos
 
@@ -48,7 +49,5 @@ Owner/admin heredan permisos; otros roles requieren asignación explícita. Las 
 - Owner: 3 servicios visibles.
 - Anon: 2 servicios publicados visibles.
 - Usuario externo: no puede ver borradores.
-- GitHub Actions del commit `9fb1f0d70daaf88abadcc842633167fca26e0a73`: lint, typecheck y build de producción completados correctamente.
-- Vercel: deployment `READY` para ese commit.
 - GitHub Actions run `48942437632`: lint, typecheck y build de producción completados correctamente.
 - Vercel deployment del commit `70675fae0d9acbecd8fbc5652a6ea7731b4b357a`: `READY`.
