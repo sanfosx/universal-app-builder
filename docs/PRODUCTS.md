@@ -28,6 +28,7 @@
 3. `0017_harden_public_product_catalog.sql`: permisos de columnas públicas e índices.
 4. `0019_secure_public_catalog_policy_helpers.sql`: funciones booleanas restringidas para políticas públicas compartidas.
 5. `0020_remove_legacy_services_org_policy.sql`: elimina una política redundante de organizaciones.
+6. `0021_move_public_catalog_helpers_private.sql`: mueve los predicados internos al esquema privado no expuesto por la API.
 
 ## Permisos
 
