@@ -141,7 +141,7 @@ for select to authenticated
 using (
   exists (
     select 1 from public.orders o
-    where o.id = order_id and o.organization_id = organization_id
+    where o.id = order_status_history.order_id and o.organization_id = order_status_history.organization_id
       and (
         public.has_organization_permission(o.organization_id, 'orders.read')
         or o.customer_user_id = (select auth.uid())
