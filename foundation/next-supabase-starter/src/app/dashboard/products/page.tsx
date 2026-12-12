@@ -31,7 +31,6 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
 
   const canCreate = await hasOrganizationPermission(organization.id, "products.create");
   const canUpdate = await hasOrganizationPermission(organization.id, "products.update");
-  const canDelete = await hasOrganizationPermission(organization.id, "products.delete");
   const query = (params.q ?? "").trim().slice(0, 80).replace(/[%,.*()\\"]/g, " ");
   const status = ["active", "inactive"].includes(params.status ?? "") ? params.status! : "";
   const category = params.category ?? "";
@@ -78,7 +77,6 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
     organizationId={organization.id}
     canCreate={canCreate}
     canUpdate={canUpdate}
-    canDelete={canDelete}
     query={params.q ?? ""}
     status={status}
     category={category}
