@@ -78,4 +78,6 @@ Las pasarelas requieren seleccionar proveedor, configurar credenciales como secr
 - Smoke test SQL con rollback: emisión idempotente, snapshots, pagos parciales, aprobación de pendientes, reembolsos, resumen de saldo, anulación y rollback de stock del pedido.
 - Prueba RLS con identidad no miembro: cero filas visibles en ventas, artículos, pagos y vista de resumen.
 - Los tests no dejaron ventas ni pagos persistidos.
-- CI y preview pendientes para esta rama.
+- GitHub Actions run `48961466605`: lint, typecheck y build de producción correctos.
+- Preview no creado: Vercel respondió HTTP 402 por superar la cuota diaria de deployments (reintento en 24 horas).
+- Prueba autenticada de navegador pendiente; no se modificó Deployment Protection.
