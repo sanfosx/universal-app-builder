@@ -26,6 +26,8 @@
 1. `0015_products_module.sql`: categorías, productos, variantes, RLS y Storage.
 2. `0016_public_products_catalog.sql`: lectura pública filtrada por publicación.
 3. `0017_harden_public_product_catalog.sql`: permisos de columnas públicas e índices.
+4. `0019_secure_public_catalog_policy_helpers.sql`: funciones booleanas restringidas para políticas públicas compartidas.
+5. `0020_remove_legacy_services_org_policy.sql`: elimina una política redundante de organizaciones.
 
 ## Permisos
 
