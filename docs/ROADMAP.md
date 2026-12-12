@@ -1,35 +1,35 @@
 # Roadmap
 
-## Fase 1 — Fundación (actual)
+## Fase 1 — Fundación
 - [x] Estructura de repositorio.
-- [x] Prompt maestro.
-- [x] Skill portable.
-- [x] Tareas iniciales.
-- [x] Principios y arquitectura.
-- [x] Esquemas JSON iniciales.
-- [x] Ejemplos de rubros.
+- [x] Prompt maestro y skill portable.
+- [x] Tareas iniciales, principios y arquitectura.
+- [x] Esquemas JSON y ejemplos de rubros.
 
 ## Fase 2 — Foundation técnica
-- [ ] Starter Next.js + Supabase validado.
-- [ ] Configuración de entornos y secretos.
-- [ ] Cliente Supabase server/browser.
-- [ ] Sistema base de errores y logging.
-- [ ] Migraciones y RLS de ejemplo.
+- [x] Starter Next.js + Supabase.
+- [x] Configuración de entornos y clientes Supabase server/browser.
+- [x] Autenticación, organizaciones, perfiles, roles y permisos.
+- [x] Pipeline CI con lint, typecheck y build.
+- [ ] Sistema general de errores, logging y observabilidad ampliada.
 
 ## Fase 3 — Componentes y módulos
-- [ ] Componentes de formularios, tablas, filtros y navegación.
-- [ ] Auth y perfiles.
-- [ ] Roles y permisos.
-- [ ] Clientes, productos y servicios.
-- [ ] Pedidos, ventas, reservas e inventario.
-- [ ] Auditoría y notificaciones.
+- [x] Dashboard y accesos rápidos dinámicos.
+- [x] Clientes.
+- [x] Productos, categorías, variantes e imágenes.
+- [x] Servicios y catálogo público.
+- [x] Reservas, agenda, disponibilidad y enlaces seguros.
+- [ ] Pedidos, ventas, pagos e inventario.
+- [ ] Notificaciones e integraciones externas.
 
 ## Fase 4 — Calidad y seguridad
-- [ ] Suite Vitest.
-- [ ] Suite Playwright.
-- [ ] Pruebas RLS automatizadas.
-- [ ] Checklist de accesibilidad y responsive.
-- [ ] Pipeline CI.
+- [x] Migraciones y políticas RLS de los módulos disponibles.
+- [x] Smoke tests SQL para aislamiento y operaciones críticas.
+- [x] Validación de lint, TypeScript y build en CI.
+- [ ] Suite Vitest completa.
+- [ ] Suite Playwright E2E.
+- [ ] Pruebas de navegador con usuarios reales de dos organizaciones.
+- [ ] Resolver advertencias existentes de Supabase Auth/RBAC.
 
 ## Fase 5 — Dashboard de biblioteca
 - [ ] Explorador de prompts, skills, tareas y módulos.
@@ -47,6 +47,8 @@
 
 ## Fase 7 — Release
 - [ ] Documentación de contribución.
-- [ ] Versionado semántico.
-- [ ] Changelog automatizado.
+- [ ] Versionado semántico y changelog automatizado.
 - [ ] Publicación estable 1.0.
+
+## Siguiente prioridad
+Módulo Pedidos, integrado con clientes, productos, stock, estados, pagos y portal del cliente. Después: Ventas y pagos.
