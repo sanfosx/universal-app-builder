@@ -1,5 +1,7 @@
 # Módulo Servicios
 
+<badge>Disponible en la foundation</badge>
+
 ## Alcance implementado en la foundation
 
 - Servicios por organización con RLS y RBAC.
@@ -48,4 +50,5 @@ Owner/admin heredan permisos; otros roles requieren asignación explícita. Las 
 - Usuario externo: no puede ver borradores.
 - GitHub Actions del commit `9fb1f0d70daaf88abadcc842633167fca26e0a73`: lint, typecheck y build de producción completados correctamente.
 - Vercel: deployment `READY` para ese commit.
-- La validación de los cambios de políticas SQL se realizó directamente en Supabase; la publicación de la última revisión aún se está propagando.
+- GitHub Actions run `48942437632`: lint, typecheck y build de producción completados correctamente.
+- Vercel deployment del commit `70675fae0d9acbecd8fbc5652a6ea7731b4b357a`: `READY`.
