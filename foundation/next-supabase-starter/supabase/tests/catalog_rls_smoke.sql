@@ -2,12 +2,12 @@
 -- Run in Supabase SQL Editor as postgres. The transaction rolls back all changes.
 begin;
 
-set local role authenticated;
 select set_config(
   'request.jwt.claim.sub',
   (select id::text from auth.users where email = 'sanfosx@gmail.com' limit 1),
   true
 );
+set local role authenticated;
 
 do $$
 declare
