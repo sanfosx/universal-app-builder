@@ -52,4 +52,4 @@
 - [ ] Publicación estable 1.0.
 
 ## Siguiente prioridad
-Módulo Pedidos implementado en rama de trabajo. Próximo paso: validar CI, pruebas SQL y despliegue antes de fusionar. Después: Ventas y pagos integrados.
+Módulo Pedidos implementado en rama de trabajo. Migración, smoke test SQL y CI validados; pendiente preview de Vercel y prueba funcional en navegador antes de fusionar. Después: Ventas y pagos integrados.
