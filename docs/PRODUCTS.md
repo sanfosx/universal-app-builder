@@ -64,7 +64,8 @@ Proyecto dedicado: `osupgswxdsskeqgdvbjp`.
 
 - GitHub Actions run `48942535062`: lint, typecheck y build de producción completados correctamente con el código actual de la foundation.
 - Vercel deployment del commit `8f8b1a54437ee69b3c62eab349235fe5c5dc1b96`: `READY`.
-- No se ejecutó todavía una prueba E2E de navegador con una sesión real; la autorización se comprobó mediante consultas SQL con roles y claims simulados en transacciones aisladas.
+- Smoke test SQL ejecutable: `supabase/tests/catalog_rls_smoke.sql`; ejecutado correctamente con roles `authenticated` y `anon` dentro de una transacción con rollback.
+- No se ejecutó una prueba E2E de navegador con una sesión real; la autorización se verificó a nivel SQL/RLS.
 
 ## Criterios de aceptación
 
