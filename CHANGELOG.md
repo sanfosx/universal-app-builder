@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Added initial Orders module implementation on `feature/orders-module`: order header/items, status history, stock movements, secure database RPCs, admin management and authenticated customer portal.
+
 ## 0.2.0
 - Motor declarativo de configuración de negocio validado con Zod.
 - Registro tipado de módulos con dependencias y estado de implementación.

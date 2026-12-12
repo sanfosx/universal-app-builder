@@ -19,7 +19,8 @@
 - [x] Productos, categorías, variantes e imágenes.
 - [x] Servicios y catálogo público.
 - [x] Reservas, agenda, disponibilidad y enlaces seguros.
-- [ ] Pedidos, ventas, pagos e inventario.
+- [x] Pedidos: cabecera, artículos, estados, portal cliente y movimientos de stock vinculados a confirmación/cancelación.
+- [ ] Ventas, pagos integrados e inventario avanzado.
 - [ ] Notificaciones e integraciones externas.
 
 ## Fase 4 — Calidad y seguridad
@@ -51,4 +52,4 @@
 - [ ] Publicación estable 1.0.
 
 ## Siguiente prioridad
-Módulo Pedidos, integrado con clientes, productos, stock, estados, pagos y portal del cliente. Después: Ventas y pagos.
+Módulo Pedidos integrado tras migración, smoke test SQL, RLS, CI y preview READY. La prueba autenticada de navegador queda como verificación manual pendiente por Deployment Protection. Próxima etapa: Ventas y Pagos con libro de transacciones, conciliación y adaptadores de proveedores; no procesar cobros reales hasta configurar credenciales y webhooks.

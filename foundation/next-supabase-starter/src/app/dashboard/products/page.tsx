@@ -38,7 +38,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
   const [{ data: products, error: productsError }, { data: categories }] = await Promise.all([
     (() => {
       let request = supabase.from("products")
-        .select("id,name,slug,product_type,description,sku,barcode,price,cost,tax_rate,discount_rate,image_url,status,is_published,is_featured,category_id,created_at")
+        .select("id,name,slug,product_type,description,sku,barcode,price,stock_quantity,cost,tax_rate,discount_rate,image_url,status,is_published,is_featured,category_id,created_at")
         .eq("organization_id", organization.id).is("archived_at", null)
         .order("created_at", { ascending: false });
       if (status) request = request.eq("status", status);
