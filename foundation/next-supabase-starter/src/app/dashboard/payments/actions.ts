@@ -50,6 +50,9 @@ export async function recordPayment(formData: FormData) {
 
   revalidatePath("/dashboard/payments");
   revalidatePath("/dashboard/sales");
+  revalidatePath("/dashboard/orders");
+  revalidatePath("/portal/orders");
+  revalidatePath("/portal/sales");
   redirect(`/dashboard/payments?org=${input.organizationId}`);
 }
 
