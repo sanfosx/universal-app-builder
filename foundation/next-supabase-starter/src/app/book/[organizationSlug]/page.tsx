@@ -27,12 +27,11 @@ export default async function PublicBookingPage({params,searchParams}:{params:Pa
    <form method="get" className="mb-5 grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-5">
     <label className="grid gap-1 text-sm font-medium">Servicio<select name="service" defaultValue={selectedService?.id} className="rounded-lg border border-slate-300 bg-white px-3 py-2">{services.map(s=><option key={s.id} value={s.id}>{s.name} · {s.duration_minutes} min · {money.format(Number(s.price))}</option>)}</select></label>
     {resources?.length?<label className="grid gap-1 text-sm font-medium">Profesional o recurso<select name="resource" defaultValue={selectedResource} className="rounded-lg border border-slate-300 bg-white px-3 py-2"><option value="">Sin preferencia</option>{resources.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label>:null}
-    <label className="grid gap-1 text-sm font-medium">Fecha<input name="date" type="date" required value={selectedDate} className="rounded-lg border border-slate-300 bg-white px-3 py-2" readOnly/></label>
+    <label className="grid gap-1 text-sm font-medium">Fecha<input name="date" type="date" required defaultValue={selectedDate} className="rounded-lg border border-slate-300 bg-white px-3 py-2"/></label>
     <button className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Consultar horarios</button>
    </form>
    <form action={createPublicReservation} className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6">
     <input type="hidden" name="organizationSlug" value={organization.slug}/><input type="hidden" name="serviceId" value={selectedService?.id}/><input type="hidden" name="resourceId" value={selectedResource}/>
-    <input type="hidden" name="guestName" value=""/><input type="hidden" name="guestEmail" value=""/>
     <label className="grid gap-1 text-sm font-medium">Horario disponible<select name="localStart" required disabled={!slots?.length} className="rounded-lg border border-slate-300 px-3 py-2">
      <option value="">Seleccioná un horario</option>{(slots??[]).map((slot:{local_start:string})=>{const value=slot.local_start.replace(" ","T").slice(0,16);return <option key={value} value={value}>{value.slice(11,16)}</option>;})}
     </select></label>
