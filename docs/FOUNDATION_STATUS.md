@@ -14,7 +14,7 @@ Ubicación: `foundation/next-supabase-starter/`
 - Productos: catálogo, categorías, variantes, Storage, administración y catálogo público.
 - Servicios: categorías, tarifas, duración, capacidad, buffers, Storage y catálogo público.
 - Reservas: recursos, agenda semanal, excepciones, slots públicos, reservas, estados, reprogramación, cancelación y enlaces seguros sin contraseña.
-- Pedidos (rama `feature/orders-module`): cabecera, líneas con snapshots de catálogo, estados operativos, estado de pago informativo, portal de cliente y movimientos de stock transaccionales. Migración aplicada; las cuatro tablas nuevas tienen RLS y políticas; smoke test SQL con rollback correcto; GitHub Actions (lint, typecheck y build) correcto. Preview de Vercel en construcción; falta validación de navegador antes de integrar a `main`.
+- Pedidos: cabecera, líneas con snapshots de catálogo, estados operativos, estado de pago informativo, portal de cliente y movimientos de stock transaccionales. Migración aplicada; cuatro tablas con RLS y políticas; smoke test SQL con rollback correcto; prueba RLS con identidad no miembro devuelve cero pedidos; RPC disponibles para `authenticated` y revocadas a `anon`; GitHub Actions (lint, typecheck y build) correcto; preview de Vercel `READY`. La prueba de navegador autenticada queda pendiente porque Vercel Deployment Protection devuelve 403 a clientes sin sesión Vercel; no se desactivó la protección.
 - Auditoría de reservas y rate limit básico por correo/organización.
 - RLS en tablas de los módulos entregados y políticas de Storage.
 - Migraciones versionadas y pruebas SQL transaccionales.
