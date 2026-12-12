@@ -9,6 +9,10 @@ Los módulos son capacidades seleccionables, no funcionalidades obligatorias par
 | Ventas | Carrito, pedidos, ventas, presupuestos, cotizaciones, pagos |
 | Operaciones | Reservas, agenda, órdenes de trabajo, entregas, envíos |
 
+## Pedidos (implementación en validación)
+
+Pedidos por organización, con cliente, líneas de productos y variantes, snapshot de precios/impuestos/descuentos, estados operativos, consulta del cliente autenticado, auditoría de estados y control de stock al confirmar/cancelar. La primera versión no procesa pagos ni checkout público. Ver `foundation/next-supabase-starter/docs/ORDERS.md`.
+
 ## Reservas y turnos (foundation disponible)
 
 Agenda semanal por organización y recurso, profesionales/salas/equipos, capacidad, buffers, excepciones, slots públicos, reservas pendientes/confirmadas, reprogramación y cancelación por enlace seguro sin contraseña, auditoría y protección básica contra abuso. Ver `docs/RESERVATIONS.md`.
