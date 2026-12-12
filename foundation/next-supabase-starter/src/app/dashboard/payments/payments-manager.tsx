@@ -32,7 +32,7 @@ export function PaymentsManager({organization,organizations,sales,payments,canCr
         <form action={recordPayment} className="mt-4 grid gap-3 border-t border-slate-100 pt-4">
           <input type="hidden" name="organizationId" value={organization.id}/><input type="hidden" name="saleId" value={sale.id}/><input type="hidden" name="idempotencyKey" value={sale.idempotencyKey}/>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="grid gap-1 text-xs font-medium">Tipo<select name="direction" className={field}><option value="charge">Cobro</option><option value="refund">Reembolso</option></select></label>
+            <label className="grid gap-1 text-xs font-medium">Tipo<select name="direction" className={field}>{sale.summary.balance_due>0&&<option value="charge">Cobro</option>}{sale.summary.net_paid>0&&<option value="refund">Reembolso</option>}</select></label>
             <label className="grid gap-1 text-xs font-medium">Medio<select name="method" className={field}>{Object.entries(methodLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
             <label className="grid gap-1 text-xs font-medium">Importe<input required name="amount" type="number" min="0.01" max="999999999999" step="0.01" className={field}/></label>
             <label className="grid gap-1 text-xs font-medium">Registro<select name="status" className={field}><option value="succeeded">Confirmado / realizado</option><option value="pending">Pendiente de confirmación</option></select></label>
