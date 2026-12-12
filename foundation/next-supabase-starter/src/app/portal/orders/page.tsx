@@ -30,7 +30,8 @@ export default async function PortalOrdersPage() {
       .select("id,order_id,product_name,variant_name,quantity,line_total")
       .in("order_id", ids)
     : { data: [] };
-  const itemsByOrder = new Map<string, NonNullable<typeof items>>();
+  type PortalOrderItem = { id: string; order_id: string; product_name: string; variant_name: string | null; quantity: number; line_total: number };
+  const itemsByOrder = new Map<string, PortalOrderItem[]>();
   for (const item of items ?? []) {
     const current = itemsByOrder.get(item.order_id) ?? [];
     current.push(item);
