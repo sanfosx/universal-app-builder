@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 
 const allowed = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 
-export function ProductImageField({ organizationId, defaultValue = "" }: { organizationId: string; defaultValue?: string }) {
+export function ProductImageField({ organizationId, defaultValue = "", bucket = "product-images" }: { organizationId: string; defaultValue?: string; bucket?: "product-images" | "service-images" }) {
   const [url, setUrl] = useState(defaultValue);
   const [message, setMessage] = useState("");
   const [pending, startTransition] = useTransition();
@@ -22,7 +22,7 @@ export function ProductImageField({ organizationId, defaultValue = "" }: { organ
       const extension = file.type.split("/")[1]?.replace("jpeg", "jpg") ?? "jpg";
       const path = `${organizationId}/${crypto.randomUUID()}.${extension}`;
       const supabase = createClient();
-      const { error } = await supabase.storage.from("product-images").upload(path, file, {
+      const { error } = await supabase.storage.from(bucket).upload(path, file, {
         cacheControl: "31536000",
         contentType: file.type,
         upsert: false,
