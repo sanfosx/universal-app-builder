@@ -84,5 +84,8 @@ export async function transitionPayment(formData: FormData) {
 
   revalidatePath("/dashboard/payments");
   revalidatePath("/dashboard/sales");
+  revalidatePath("/dashboard/orders");
+  revalidatePath("/portal/orders");
+  revalidatePath("/portal/sales");
   redirect(`/dashboard/payments?org=${parsed.data.organizationId}`);
 }
