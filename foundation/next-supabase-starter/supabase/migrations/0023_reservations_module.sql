@@ -121,7 +121,10 @@ alter table public.reservation_access_tokens enable row level security;
 alter table public.reservation_audit_log enable row level security;
 
 grant select,insert,update,delete on public.booking_resources,public.booking_availability_rules,public.booking_availability_exceptions,public.reservations to authenticated;
-grant select on public.booking_resources,public.booking_availability_rules,public.booking_availability_exceptions to anon;
+revoke all on public.booking_resources,public.booking_availability_rules,public.booking_availability_exceptions from anon;
+grant select (id,organization_id,name,resource_type,description,capacity,is_public) on public.booking_resources to anon;
+grant select (id,organization_id,resource_id,weekday,starts_at,ends_at,timezone,slot_interval_minutes) on public.booking_availability_rules to anon;
+grant select (id,organization_id,resource_id,exception_date,starts_at,ends_at,is_available) on public.booking_availability_exceptions to anon;
 revoke all on public.reservation_access_tokens,public.reservation_audit_log from anon,authenticated;
 
 create policy booking_resources_read on public.booking_resources for select to authenticated
