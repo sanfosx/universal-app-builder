@@ -33,6 +33,7 @@ Disponible en la foundation. La interfaz administrativa y el flujo público est�
 - `0028_enforce_shared_resource_capacity.sql`: control atómico de capacidad del recurso.
 - `0029_reservation_token_and_capacity_fixes.sql`: preservación de estado confirmado al reprogramar, lectura posterior a revocación y capacidad compartida entre servicios.
 - `0030_reservation_audit_read_policy.sql`: lectura del historial de auditoría para personal autorizado.
+- `0031_revoke_anonymous_reservation_table_access.sql`: revoca el acceso directo de anon a filas de reservas; las operaciones públicas permanecen limitadas a RPC.
 
 ## Permisos
 - `reservations.read`
@@ -62,7 +63,8 @@ Owner/admin heredan todos los permisos de la organización. El rol staff recibe 
 - Reprogramación de reserva confirmada: conservó el estado confirmado.
 - Cancelación por token: revocó el token de gestión y conservó una vista de solo lectura del estado cancelado.
 - Auditoría: tres eventos esperados (creación, reprogramación y cancelación).
-- RPC públicas ejecutadas con rol `anon`: consulta de slots, creación, consulta por token y cancelación.
+- RPC públicas ejecutadas con rol `anon`: consulta de slots, creación y consulta por token.
+- Privilegios directos verificados: `anon` no puede leer ni insertar en `reservations`, ni leer `reservation_access_tokens`.
 - Pruebas ejecutadas dentro de transacciones con rollback; no dejaron reservas, reglas ni recursos de prueba en producción.
 
 ## Configuración necesaria antes de recibir reservas
