@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 
 type CatalogPageProps = { params: Promise<{ organizationSlug: string }> };
@@ -54,7 +55,7 @@ export default async function PublicCatalogPage({ params }: CatalogPageProps) {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visibleProducts.map((product) => (
             <article key={product.id} id={product.category_id ? `category-${product.category_id}` : undefined} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-              {product.image_url ? <img src={product.image_url} alt={product.name} className="h-52 w-full object-cover" /> : <div className="flex h-52 items-center justify-center bg-slate-100 text-sm text-slate-400">Sin imagen</div>}
+              {product.image_url ? <Image src={product.image_url} alt={product.name} width={800} height={520} unoptimized className="h-52 w-full object-cover" /> : <div className="flex h-52 items-center justify-center bg-slate-100 text-sm text-slate-400">Sin imagen</div>}
               <div className="p-5">
                 {product.is_featured && <span className="text-xs font-semibold uppercase tracking-wide text-blue-700">Destacado</span>}
                 <h2 className="mt-1 text-lg font-semibold">{product.name}</h2>
