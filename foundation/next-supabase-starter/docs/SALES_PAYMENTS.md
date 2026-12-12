@@ -81,6 +81,6 @@ Las pasarelas requieren seleccionar proveedor, configurar credenciales como secr
 - `sales_payments_rls_smoke.sql`: identidad no miembro sin acceso a filas; escrituras directas y RPC anónimas denegadas.
 - Prueba RLS con identidad no miembro: cero filas visibles en ventas, artículos, pagos y vista de resumen.
 - Los tests no dejaron ventas ni pagos persistidos.
-- GitHub Actions run `48961466605`: lint, typecheck y build de producción correctos.
+- GitHub Actions run `48961927375`: lint, typecheck y build de producción correctos para el código de esta etapa.
 - Preview no creado: Vercel respondió HTTP 402 por superar la cuota diaria de deployments (reintento en 24 horas).
 - Prueba autenticada de navegador pendiente; no se modificó Deployment Protection.
