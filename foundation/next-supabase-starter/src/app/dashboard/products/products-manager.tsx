@@ -18,7 +18,7 @@ type Variant = {
 };
 type Product = {
   id: string; name: string; slug: string; product_type: "physical" | "digital"; description: string | null;
-  sku: string | null; barcode: string | null; price: number; cost: number | null; tax_rate: number;
+  sku: string | null; barcode: string | null; price: number; stock_quantity: number | null; cost: number | null; tax_rate: number;
   discount_rate: number; image_url: string | null; status: "active" | "inactive"; is_published: boolean;
   is_featured: boolean; category_id: string | null; created_at: string; variants: Variant[];
 };
