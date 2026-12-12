@@ -31,7 +31,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Sea
 
   const [{data:saleRows},{data:summaryRows},{data:paymentRows,error}] = await Promise.all([
     supabase.from("sales").select("id,sale_number,customer_name,status,total,currency,issued_at")
-      .eq("organization_id",organization.id).eq("status","issued").order("issued_at",{ascending:false}).limit(100),
+      .eq("organization_id",organization.id).order("issued_at",{ascending:false}).limit(100),
     supabase.from("sale_payment_summary").select("sale_id,net_paid,balance_due,payment_status").eq("organization_id",organization.id),
     supabase.from("payment_transactions").select("id,sale_id,direction,method,status,provider_reference,amount,currency,note,created_at")
       .eq("organization_id",organization.id).order("created_at",{ascending:false}).limit(200),
