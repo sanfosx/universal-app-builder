@@ -11,7 +11,7 @@ export default async function DashboardPage() {
   if (error || !data?.claims?.sub) redirect("/login");
 
   const modules = resolveEnabledModules();
-  const quickModules = modules.filter((module) => module.implemented && module.route && module.audience !== "customer");
+  const quickModules = modules.filter((module) => module.id !== "authentication" && module.id !== "dashboard" && module.implemented && module.route && module.audience !== "customer");
   const { data: isPlatformAdmin } = await supabase.rpc("is_platform_admin");
 
   return (
