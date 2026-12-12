@@ -28,8 +28,8 @@ function ProductFields({ product, categories }: { product?: Product; categories:
     <label className="grid gap-1 text-sm font-medium">Descuento (%)<input name="discountRate" type="number" min="0" max="100" step="0.01" defaultValue={product?.discount_rate ?? 0} className={field} /></label>
     <label className="grid gap-1 text-sm font-medium md:col-span-2">URL de imagen<input name="imageUrl" type="url" maxLength={2048} defaultValue={product?.image_url ?? ""} placeholder="https://..." className={field} /></label>
     <label className="grid gap-1 text-sm font-medium md:col-span-2">Descripción<textarea name="description" maxLength={5000} rows={3} defaultValue={product?.description ?? ""} className={field} /></label>
-    <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isPublished" value="true" defaultChecked={product?.is_published ?? false} /> Publicado en catálogo</label>
-    <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isFeatured" value="true" defaultChecked={product?.is_featured ?? false} /> Destacado</label>
+    <label className="grid gap-1 text-sm font-medium">Publicación<select name="isPublished" defaultValue={String(product?.is_published ?? false)} className={field}><option value="false">Borrador</option><option value="true">Publicado</option></select></label>
+    <label className="grid gap-1 text-sm font-medium">Destacado<select name="isFeatured" defaultValue={String(product?.is_featured ?? false)} className={field}><option value="false">No</option><option value="true">Sí</option></select></label>
     <label className="grid gap-1 text-sm font-medium">Estado<select name="status" defaultValue={product?.status ?? "active"} className={field}><option value="active">Activo</option><option value="inactive">Inactivo</option></select></label>
   </>;
 }
