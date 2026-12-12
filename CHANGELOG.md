@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Added Sales and Payments modules: order-to-sale snapshots, partial/manual payments, pending transaction confirmation, refunds, idempotency, customer purchase history and audit trail. Online gateway adapters and fiscal invoicing remain out of scope.
+- Added Sales and Payments modules: order-to-sale snapshots, partial/manual payments, pending transaction confirmation, refunds, idempotency, customer purchase history and audit trail. The payment ledger synchronizes the legacy order payment status and blocks conflicting manual edits. Online gateway adapters and fiscal invoicing remain out of scope.
 
 ## Unreleased
 - Added initial Orders module implementation on `feature/orders-module`: order header/items, status history, stock movements, secure database RPCs, admin management and authenticated customer portal.
