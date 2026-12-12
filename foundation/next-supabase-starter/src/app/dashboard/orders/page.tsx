@@ -62,7 +62,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
       .eq("organization_id", organization.id).in("order_id", orderIds)
     : { data: [] };
 
-  const itemsByOrder = new Map<string, NonNullable<typeof itemRows>>();
+  type OrderItemRow = { id: string; order_id: string; product_name: string; variant_name: string | null; sku: string | null; quantity: number; unit_price: number; line_total: number };
+  const itemsByOrder = new Map<string, OrderItemRow[]>();
   for (const item of itemRows ?? []) {
     const current = itemsByOrder.get(item.order_id) ?? [];
     current.push(item);
