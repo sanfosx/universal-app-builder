@@ -51,9 +51,10 @@ export const moduleRegistry = {
     id: "products",
     name: "Productos",
     domain: "commercial",
-    description: "Catálogo, categorías, precios y variantes.",
+    description: "Catálogo administrativo con categorías, SKU, precios, costos, impuestos, descuentos y publicación.",
     status: "catalog",
     audience: "both",
+    route: "/dashboard/products",
     dependencies: [],
   },
   services: {
