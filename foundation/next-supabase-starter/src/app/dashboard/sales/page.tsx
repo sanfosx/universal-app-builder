@@ -36,7 +36,7 @@ export default async function SalesPage({ searchParams }: { searchParams: Search
   const [{ data: saleRows, error }, { data: orderRows }, { data: summaryRows }] = await Promise.all([
     supabase.from("sales").select("id,sale_number,order_id,customer_name,customer_email,status,total,currency,issued_at,void_reason")
       .eq("organization_id", organization.id).order("issued_at", { ascending: false }).limit(100),
-    supabase.from("orders").select("id,order_number,customer_name,status,total,currency,created_at")
+    supabase.from("orders").select("id,order_number,customer_name,status,payment_status,total,currency,created_at")
       .eq("organization_id", organization.id).in("status", ["confirmed","processing","ready","completed"])
       .order("created_at", { ascending: false }).limit(100),
     supabase.from("sale_payment_summary").select("sale_id,net_paid,balance_due,payment_status")
@@ -60,7 +60,9 @@ export default async function SalesPage({ searchParams }: { searchParams: Search
   const pendingCounts = new Map<string, number>();
   for (const row of pendingRows ?? []) pendingCounts.set(row.sale_id, (pendingCounts.get(row.sale_id) ?? 0) + 1);
   const soldOrderIds = new Set(sales.map((sale) => sale.order_id).filter(Boolean));
-  const eligibleOrders = (orderRows ?? []).filter((order) => !soldOrderIds.has(order.id));
+  const availableOrders = (orderRows ?? []).filter((order) => !soldOrderIds.has(order.id));
+  const eligibleOrders = availableOrders.filter((order) => order.payment_status === "unpaid");
+  const blockedOrders = availableOrders.length - eligibleOrders.length;
 
   return <SalesManager
     organization={organization}
@@ -72,6 +74,7 @@ export default async function SalesPage({ searchParams }: { searchParams: Search
       summary: summaryBySale.get(sale.id) ?? { net_paid: 0, balance_due: sale.total, payment_status: "unpaid" },
     }))}
     orders={eligibleOrders}
+    blockedOrders={blockedOrders}
     canIssue={canIssue}
     canVoid={canVoid}
     currency={process.env.NEXT_PUBLIC_DEFAULT_CURRENCY ?? "ARS"}
