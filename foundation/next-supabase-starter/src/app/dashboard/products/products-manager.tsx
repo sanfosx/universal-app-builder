@@ -36,6 +36,7 @@ function ProductFields({ product, categories, organizationId }: {
     <label className="grid gap-1 text-sm font-medium">SKU<input name="sku" maxLength={80} defaultValue={product?.sku ?? ""} className={field} /></label>
     <label className="grid gap-1 text-sm font-medium">Código de barras<input name="barcode" maxLength={80} defaultValue={product?.barcode ?? ""} className={field} /></label>
     <label className="grid gap-1 text-sm font-medium">Precio<input required name="price" type="number" min="0" step="0.01" defaultValue={product?.price ?? 0} className={field} /></label>
+    <label className="grid gap-1 text-sm font-medium">Stock (vacío = sin control)<input name="stockQuantity" type="number" min="0" max="100000000" step="1" defaultValue={product?.stock_quantity ?? ""} className={field} /></label>
     <label className="grid gap-1 text-sm font-medium">Costo<input name="cost" type="number" min="0" step="0.01" defaultValue={product?.cost ?? ""} className={field} /></label>
     <label className="grid gap-1 text-sm font-medium">Impuesto (%)<input name="taxRate" type="number" min="0" max="100" step="0.01" defaultValue={product?.tax_rate ?? 0} className={field} /></label>
     <label className="grid gap-1 text-sm font-medium">Descuento (%)<input name="discountRate" type="number" min="0" max="100" step="0.01" defaultValue={product?.discount_rate ?? 0} className={field} /></label>
