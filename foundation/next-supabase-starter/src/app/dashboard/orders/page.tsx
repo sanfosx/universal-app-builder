@@ -32,6 +32,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
   }
   const canCreate = await hasOrganizationPermission(organization.id, "orders.create");
   const canUpdate = await hasOrganizationPermission(organization.id, "orders.update");
+  const canReadSales = await hasOrganizationPermission(organization.id, "sales.read");
   const status = ["pending","confirmed","processing","ready","completed","cancelled"].includes(params.status ?? "") ? params.status! : "";
 
   const [{ data: orderRows, error }, { data: customers }, { data: productRows }, { data: variantRows }] = await Promise.all([
@@ -56,6 +57,10 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
   ]);
 
   const orderIds = (orderRows ?? []).map((order) => order.id);
+  const { data: saleLinks } = canReadSales
+    ? await supabase.from("sales").select("order_id").eq("organization_id", organization.id).not("order_id", "is", null)
+    : { data: [] };
+  const saleOrderIds = new Set((saleLinks ?? []).map((sale) => sale.order_id).filter(Boolean));
   const { data: itemRows } = orderIds.length
     ? await supabase.from("order_items")
       .select("id,order_id,product_name,variant_name,sku,quantity,unit_price,line_total")
@@ -73,6 +78,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
   const orderData = (orderRows ?? []).map((order) => ({
     ...order,
     items: itemsByOrder.get(order.id) ?? [],
+    hasSale: saleOrderIds.has(order.id),
   }));
   const customerOptions = (customers ?? []).map((customer) => ({
     id: customer.id,
@@ -91,6 +97,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
     variants={variantRows ?? []}
     canCreate={canCreate}
     canUpdate={canUpdate}
+    canReadSales={canReadSales}
     status={status}
     currency={process.env.NEXT_PUBLIC_DEFAULT_CURRENCY ?? "ARS"}
     error={error ? "No se pudieron cargar los pedidos." : undefined}
