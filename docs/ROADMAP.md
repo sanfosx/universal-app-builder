@@ -19,7 +19,8 @@
 - [x] Productos, categorías, variantes e imágenes.
 - [x] Servicios y catálogo público.
 - [x] Reservas, agenda, disponibilidad y enlaces seguros.
-- [ ] Pedidos, ventas, pagos e inventario.
+- [x] Pedidos: cabecera, artículos, estados, portal cliente y movimientos de stock vinculados a confirmación/cancelación.
+- [ ] Ventas, pagos integrados e inventario avanzado.
 - [ ] Notificaciones e integraciones externas.
 
 ## Fase 4 — Calidad y seguridad
