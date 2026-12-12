@@ -18,9 +18,9 @@ const saleStatus: Record<string,string> = { issued: "Emitida", voided: "Anulada"
 const paymentStatus: Record<string,string> = { unpaid: "Sin cobrar", partial: "Pago parcial", paid: "Pagada", refunded: "Reembolsada" };
 const orderStatus: Record<string,string> = { confirmed: "Confirmado", processing: "En preparación", ready: "Listo", completed: "Completado" };
 
-export function SalesManager({ organization, organizations, sales, orders, canIssue, canVoid, currency, error }: {
+export function SalesManager({ organization, organizations, sales, orders, canIssue, canVoid, blockedOrders, currency, error }: {
   organization: Organization; organizations: Organization[]; sales: Sale[]; orders: OrderOption[];
-  canIssue: boolean; canVoid: boolean; currency: string; error?: string;
+  canIssue: boolean; canVoid: boolean; blockedOrders: number; currency: string; error?: string;
 }) {
   const router = useRouter();
   const money = (value: number, code = currency) => new Intl.NumberFormat("es-AR",{style:"currency",currency:code}).format(value);
@@ -34,6 +34,7 @@ export function SalesManager({ organization, organizations, sales, orders, canIs
     {canIssue && <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-6">
       <h2 className="text-lg font-semibold">Emitir venta desde pedido</h2>
       <p className="mt-1 text-sm text-slate-500">Se conserva una copia de los importes y artículos del pedido. No genera una factura fiscal.</p>
+      {blockedOrders>0 && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">{blockedOrders} pedido(s) tienen un estado de pago manual previo. Revisá y conciliá esos importes antes de emitir una venta para evitar duplicar cobros.</p>}
       {orders.length===0 ? <p className="mt-4 text-sm text-slate-500">No hay pedidos confirmados pendientes de emitir.</p> :
       <div className="mt-4 grid gap-3">{orders.map((order)=><form key={order.id} action={issueSale} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-4">
         <input type="hidden" name="organizationId" value={organization.id}/><input type="hidden" name="orderId" value={order.id}/>
