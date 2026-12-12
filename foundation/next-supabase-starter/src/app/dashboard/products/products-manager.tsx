@@ -57,9 +57,9 @@ function VariantFields({ variant }: { variant?: Variant }) {
   </>;
 }
 
-export function ProductsManager({ products, categories, organizations, organizationId, canCreate, canUpdate, canDelete, query, status, category, currency, error }: {
+export function ProductsManager({ products, categories, organizations, organizationId, canCreate, canUpdate, query, status, category, currency, error }: {
   products: Product[]; categories: Category[]; organizations: Organization[]; organizationId: string;
-  canCreate: boolean; canUpdate: boolean; canDelete: boolean; query: string; status: string;
+  canCreate: boolean; canUpdate: boolean; query: string; status: string;
   category: string; currency: string; error?: string;
 }) {
   const router = useRouter();
@@ -137,7 +137,7 @@ export function ProductsManager({ products, categories, organizations, organizat
               <VariantFields/><button className="rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white sm:col-span-2">Agregar variante</button>
             </form>}
           </section>}
-          {canDelete && <form action={archiveProduct} className="mt-3"><input type="hidden" name="organizationId" value={organizationId}/><input type="hidden" name="productId" value={product.id}/><button className="text-sm font-medium text-red-700 hover:underline">Archivar producto</button></form>}
+          {canUpdate && <form action={archiveProduct} className="mt-3"><input type="hidden" name="organizationId" value={organizationId}/><input type="hidden" name="productId" value={product.id}/><button className="text-sm font-medium text-red-700 hover:underline">Archivar producto</button></form>}
         </article>)}</div>}
     </section>
   </main>;
