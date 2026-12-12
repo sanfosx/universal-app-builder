@@ -1,40 +1,51 @@
 # Estado de la foundation técnica
 
-## Entregado en 0.1.0
+## Entregado
 
 Ubicación: `foundation/next-supabase-starter/`
 
-- Starter Next.js 16 App Router + React + TypeScript.
-- Tailwind CSS 4 y configuración ESLint flat.
-- Clientes Supabase browser y server con `@supabase/ssr`.
-- Proxy de Next.js 16 para refresco de sesión con `auth.getClaims()`.
+- Next.js App Router + React + TypeScript + Tailwind CSS.
+- Clientes Supabase browser/server con `@supabase/ssr`.
+- Proxy de Next.js para refresco de sesión con `auth.getClaims()`.
 - Registro e inicio de sesión por email/contraseña.
-- Dashboard privado con verificación de claims en servidor.
-- Endpoint de salud `GET /api/health`.
-- Migraciones iniciales para perfiles, organizaciones y membresías.
-- RLS para aislamiento de organizaciones y RPC transaccional para crear organización/owner.
-- Helper SECURITY DEFINER limitado al usuario autenticado para evitar recursión de RLS y consultas de membresías de terceros.
-- RBAC granular por organización: owner/admin, staff/customer y permisos explícitos por recurso/acción.
-- RPC segura para asignar o retirar permisos, con autorización owner/admin y comportamiento fail-closed.
-- Helper TypeScript para comprobar permisos desde el servidor.
+- Dashboard privado con accesos rápidos dinámicos según los módulos habilitados.
+- Organizaciones, membresías y RBAC granular por organización.
+- Clientes: directorio, portal, búsqueda, filtros y archivado.
+- Productos: catálogo, categorías, variantes, Storage, administración y catálogo público.
+- Servicios: categorías, tarifas, duración, capacidad, buffers, Storage y catálogo público.
+- Reservas: recursos, agenda semanal, excepciones, slots públicos, reservas, estados, reprogramación, cancelación y enlaces seguros sin contraseña.
+- Auditoría de reservas y rate limit básico por correo/organización.
+- RLS en tablas de los módulos entregados y políticas de Storage.
+- Migraciones versionadas y pruebas SQL transaccionales.
 
-## Configuración local
+## Infraestructura validada
 
-1. Copiar `.env.example` a `.env.local`.
-2. Configurar URL y publishable key del proyecto Supabase de la aplicación.
-3. Aplicar, en orden, las migraciones de `supabase/migrations/`.
-4. Ejecutar `npm install`.
-5. Ejecutar `npm run dev`.
+- Supabase dedicado: proyecto `osupgswxdsskeqgdvbjp`.
+- Vercel: proyecto `universal-app-builder`.
+- GitHub Actions run `48946445261`: lint, typecheck y build de producción correctos.
+- Vercel deployment para commit `2077bccd6be6484a3a2232b89ea9036270fe890e`: READY.
+- Smoke tests SQL ejecutados en Supabase para RLS, catálogo, disponibilidad, capacidad, reprogramación, cancelación y tokens. Las pruebas con datos temporales se ejecutaron con rollback.
 
-## Verificación pendiente
+## Rutas disponibles
 
-El repositorio contiene el código y las migraciones. Se agregó un workflow de GitHub Actions para ejecutar instalación, lint, typecheck y build ante cambios en la foundation. La ejecución de ese workflow y la aplicación de migraciones en un proyecto Supabase real todavía deben confirmarse. Tampoco se ejecutaron pruebas E2E ni pruebas de integración de RLS/RBAC. No considerar la foundation lista para producción hasta completar esas verificaciones.
+- `/dashboard`
+- `/dashboard/customers`
+- `/dashboard/products`
+- `/dashboard/services`
+- `/dashboard/reservations`
+- `/book/{organizationSlug}`
+- `/booking/manage?token={token}`
+- `/catalog/{organizationSlug}`
+- `/services/{organizationSlug}`
 
-## Próximas tareas
+## Pendientes antes de producción comercial
 
-1. Ejecutar instalación, typecheck, lint y build en un entorno Node compatible.
-2. Agregar pruebas unitarias e integración para auth, RLS y RPC de organizaciones.
-3. Añadir recuperación de contraseña, callback de confirmación y gestión de sesiones.
-4. Validar RBAC con pruebas de integración en Supabase: owner, admin, staff, customer, no miembro y organización ajena.
-5. Crear shell administrativo reutilizable y portal de cliente.
-6. Añadir módulos de clientes, productos, servicios, pedidos, ventas y reservas como paquetes opcionales.
+1. Ejecutar pruebas E2E reales en navegador con cuentas de dos organizaciones.
+2. Integrar email/WhatsApp para enviar automáticamente enlaces de reserva.
+3. Añadir rate limit por IP y CAPTCHA al formulario público.
+4. Integrar Google Calendar u otros calendarios si el negocio lo requiere.
+5. Completar edición/desactivación de recursos y administración avanzada de reglas.
+6. Incorporar pruebas unitarias e integración automatizadas en Vitest/Playwright.
+7. Revisar y resolver las advertencias existentes de Supabase Auth/RBAC sobre funciones SECURITY DEFINER y protección de contraseñas filtradas.
+
+No considerar validadas las funciones que figuren en catálogo. La foundation solo debe ofrecer como disponibles los módulos que tengan código, migraciones, RLS y pruebas documentadas.
