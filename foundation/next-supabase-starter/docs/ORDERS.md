@@ -58,6 +58,18 @@ Las tablas tienen RLS y no aceptan escrituras directas desde clientes autenticad
 
 Las tablas nuevas reciben permisos explícitos de lectura para `authenticated`; no se presupone exposición automática a la Data API.
 
+## Validación ejecutada
+
+- Migración `orders_module` aplicada y registrada en Supabase.
+- RLS habilitado en las cuatro tablas del módulo y cuatro políticas de lectura verificadas.
+- RPC `create_order`, `transition_order` y `update_order_payment_status`: `EXECUTE` disponible para `authenticated`, denegado a `anon`.
+- Smoke test SQL ejecutado correctamente con `ROLLBACK`: cálculo de total, confirmación, descuento de stock, cancelación, devolución de stock y movimientos compensatorios.
+- Prueba RLS con identidad no miembro: cero pedidos visibles y permiso `orders.read` denegado.
+- GitHub Actions: lint, typecheck y build aprobados.
+- Preview Vercel en estado `READY`.
+- No se completó una prueba autenticada de navegador: el preview responde con Deployment Protection (403) a clientes sin sesión Vercel. No se deshabilitó la protección.
+- En la base existen dos pedidos previos de la cuenta administradora (uno cancelado y uno pendiente); se conservaron intactos. No hay movimientos de inventario persistidos.
+
 ## Fuera de alcance
 
 - Checkout público y carrito anónimo.
