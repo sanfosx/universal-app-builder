@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import {
   archiveProduct, createProduct, updateProduct, createProductCategory,
   updateProductCategory, archiveProductCategory, createProductVariant,
@@ -65,7 +66,7 @@ export function ProductsManager({ products, categories, organizations, organizat
   const [term, setTerm] = useState(query);
   function navigate(next: Record<string, string>) {
     const params = new URLSearchParams({ org: organizationId, q: query, status, category });
-    for (const [key, value] of Object.entries(next)) value ? params.set(key, value) : params.delete(key);
+    for (const [key, value] of Object.entries(next)) { if (value) params.set(key, value); else params.delete(key); }
     router.push(`/dashboard/products?${params.toString()}`);
   }
   const money = new Intl.NumberFormat("es-AR", { style: "currency", currency });
@@ -119,7 +120,7 @@ export function ProductsManager({ products, categories, organizations, organizat
       </div></div>
       {error ? <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p> : products.length === 0 ? <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center"><h3 className="font-semibold">No hay productos</h3><p className="mt-2 text-sm text-slate-500">Agregá el primer producto o modificá los filtros.</p></div> :
         <div className="grid gap-4 md:grid-cols-2">{products.map((product) => <article key={product.id} className="rounded-2xl border border-slate-200 bg-white p-5">
-          <div className="flex gap-4">{product.image_url ? <img src={product.image_url} alt={product.name} className="h-20 w-20 rounded-lg object-cover"/> : <div className="flex h-20 w-20 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-400">Sin imagen</div>}<div className="min-w-0 flex-1"><h3 className="font-semibold">{product.name}</h3><p className="mt-1 text-sm text-slate-500">{product.sku ?? "Sin SKU"} · {product.product_type === "physical" ? "Físico" : "Digital"}</p><p className="mt-2 font-semibold">{money.format(Number(product.price))}</p><p className="text-xs text-slate-500">{product.is_published ? "Publicado" : "No publicado"} · {product.status === "active" ? "Activo" : "Inactivo"}</p></div></div>
+          <div className="flex gap-4">{product.image_url ? <Image src={product.image_url} alt={product.name} width={80} height={80} unoptimized className="h-20 w-20 rounded-lg object-cover"/> : <div className="flex h-20 w-20 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-400">Sin imagen</div>}<div className="min-w-0 flex-1"><h3 className="font-semibold">{product.name}</h3><p className="mt-1 text-sm text-slate-500">{product.sku ?? "Sin SKU"} · {product.product_type === "physical" ? "Físico" : "Digital"}</p><p className="mt-2 font-semibold">{money.format(Number(product.price))}</p><p className="text-xs text-slate-500">{product.is_published ? "Publicado" : "No publicado"} · {product.status === "active" ? "Activo" : "Inactivo"}</p></div></div>
           {canUpdate && <form action={updateProduct} className="mt-5 grid gap-3 border-t border-slate-100 pt-4 md:grid-cols-2"><input type="hidden" name="organizationId" value={organizationId}/><input type="hidden" name="productId" value={product.id}/><ProductFields product={product} categories={categories} organizationId={organizationId}/><button className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium md:col-span-2">Guardar cambios</button></form>}
           {(canCreate || canUpdate) && <section className="mt-5 border-t border-slate-100 pt-4">
             <h4 className="text-sm font-semibold">Variantes ({product.variants.length})</h4>
