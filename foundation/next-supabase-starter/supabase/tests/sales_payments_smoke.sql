@@ -60,15 +60,19 @@ begin
   if v_item_count<>1 then raise exception 'Expected one sale item; got %',v_item_count; end if;
 
   v_payment := public.record_payment(v_org,v_sale,'charge','cash',1000,'succeeded','Initial payment',null,'sales-smoke-charge-001');
+  select payment_status into v_payment_status from public.orders where id=v_order;
+  if v_payment_status<>'partial' then raise exception 'Expected order payment status partial; got %',v_payment_status; end if;
   if v_payment<>public.record_payment(v_org,v_sale,'charge','cash',1000,'succeeded','Initial payment',null,'sales-smoke-charge-001') then
     raise exception 'Payment idempotency key did not return the original transaction';
   end if;
 
-  v_pending := public.record_payment(v_org,v_sale,'charge','bank_transfer',500,'pending','Transfer awaiting verification',null,'sales-smoke-charge-002');
+  v_pending := public.record_payment(v_org,v_sale,'charge','bank_transfer',1178,'pending','Transfer awaiting verification',null,'sales-smoke-charge-002');
   perform public.transition_payment_transaction(v_org,v_pending,'succeeded','Transfer verified');
+  select payment_status into v_payment_status from public.orders where id=v_order;
+  if v_payment_status<>'paid' then raise exception 'Expected order payment status paid; got %',v_payment_status; end if;
 
   perform public.record_payment(v_org,v_sale,'refund','cash',500,'succeeded','Partial refund completed',null,'sales-smoke-refund-001');
-  v_pending := public.record_payment(v_org,v_sale,'refund','bank_transfer',1000,'pending','Refund awaiting completion',null,'sales-smoke-refund-002');
+  v_pending := public.record_payment(v_org,v_sale,'refund','bank_transfer',1678,'pending','Refund awaiting completion',null,'sales-smoke-refund-002');
   perform public.transition_payment_transaction(v_org,v_pending,'succeeded','Refund completed');
 
   select net_paid,balance_due,payment_status into v_paid,v_due,v_payment_status
