@@ -20,7 +20,7 @@
 - [x] Servicios y catálogo público.
 - [x] Reservas, agenda, disponibilidad y enlaces seguros.
 - [x] Pedidos: cabecera, artículos, estados, portal cliente y movimientos de stock vinculados a confirmación/cancelación.
-- [ ] Ventas, pagos integrados e inventario avanzado.
+- [x] Ventas y libro de pagos manual: emisión desde pedidos, snapshots, pagos parciales, reembolsos, idempotencia y auditoría.\n- [ ] Pasarelas de pago, webhooks, conciliación automática e inventario avanzado.
 - [ ] Notificaciones e integraciones externas.
 
 ## Fase 4 — Calidad y seguridad
@@ -52,4 +52,4 @@
 - [ ] Publicación estable 1.0.
 
 ## Siguiente prioridad
-Módulo Pedidos integrado tras migración, smoke test SQL, RLS, CI y preview READY. La prueba autenticada de navegador queda como verificación manual pendiente por Deployment Protection. Próxima etapa: Ventas y Pagos con libro de transacciones, conciliación y adaptadores de proveedores; no procesar cobros reales hasta configurar credenciales y webhooks.
+Módulo Pedidos integrado tras migración, smoke test SQL, RLS, CI y preview READY. La prueba autenticada de navegador queda como verificación manual pendiente por Deployment Protection. Ventas y libro de pagos implementados en rama de trabajo; pendiente CI, validación de preview y pruebas funcionales de navegador. Pasarelas online y webhooks requieren seleccionar proveedor y configurar credenciales.
