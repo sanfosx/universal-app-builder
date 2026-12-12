@@ -2,6 +2,7 @@
 -- Run in Supabase SQL Editor as postgres. The transaction rolls back all changes.
 begin;
 
+select set_config('test.org_id', (select id::text from public.organizations where slug = 'universal-app-builder-demo'), true);
 select set_config(
   'request.jwt.claim.sub',
   (select id::text from auth.users where email = 'sanfosx@gmail.com' limit 1),
@@ -14,7 +15,7 @@ declare
   v_org uuid;
   v_count integer;
 begin
-  select id into v_org from public.organizations where slug = 'universal-app-builder-demo';
+  v_org := current_setting('test.org_id')::uuid;
   if v_org is null then raise exception 'Demo organization not found'; end if;
 
   select count(*) into v_count from public.products where organization_id = v_org;
@@ -33,7 +34,7 @@ declare
   v_org uuid;
   v_count integer;
 begin
-  select id into v_org from public.organizations where slug = 'universal-app-builder-demo';
+  v_org := current_setting('test.org_id')::uuid;
   select count(*) into v_count from public.products where organization_id = v_org;
   if v_count <> 2 then raise exception 'External user should only see 2 public products, got %', v_count; end if;
 
