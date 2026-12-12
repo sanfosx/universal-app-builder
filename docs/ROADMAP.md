@@ -53,4 +53,4 @@
 - [ ] Publicación estable 1.0.
 
 ## Siguiente prioridad
-Módulo Pedidos integrado tras migración, smoke test SQL, RLS, CI y preview READY. La prueba autenticada de navegador queda como verificación manual pendiente por Deployment Protection. Ventas y libro de pagos implementados en rama de trabajo; pendiente CI, validación de preview y pruebas funcionales de navegador. Pasarelas online y webhooks requieren seleccionar proveedor y configurar credenciales.
+Pedidos integrado en `main`; migración, smoke test SQL, RLS, CI y preview READY validados. La prueba autenticada de navegador queda pendiente por Deployment Protection. Ventas y libro de pagos manual implementados en `feature/sales-payments`; migración y smoke test SQL validados, CI y preview pendientes. Pasarelas online y webhooks requieren seleccionar proveedor y configurar credenciales.
