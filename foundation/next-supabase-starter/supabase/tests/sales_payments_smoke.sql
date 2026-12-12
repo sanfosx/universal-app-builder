@@ -47,6 +47,13 @@ begin
   v_sale_again := public.issue_sale_from_order(v_org,v_order);
   if v_sale<>v_sale_again then raise exception 'Issuing the same order twice created duplicate sales'; end if;
 
+  begin
+    perform public.update_order_payment_status(v_order,v_org,'paid','Must be blocked after sale issuance');
+    raise exception 'Legacy order payment status override was not blocked';
+  exception when check_violation then
+    null;
+  end;
+
   select total into v_total from public.sales where id=v_sale;
   if v_total<>2178 then raise exception 'Unexpected sale total: %',v_total; end if;
   select count(*) into v_item_count from public.sale_items where sale_id=v_sale;
@@ -68,6 +75,10 @@ begin
   from public.sale_payment_summary where sale_id=v_sale;
   if v_paid<>0 or v_due<>2178 or v_payment_status<>'refunded' then
     raise exception 'Unexpected payment summary: paid %, due %, status %',v_paid,v_due,v_payment_status;
+  end if;
+  select payment_status into v_payment_status from public.orders where id=v_order;
+  if v_payment_status<>'refunded' then
+    raise exception 'Order payment status did not synchronize from ledger: %',v_payment_status;
   end if;
 
   perform public.void_sale(v_org,v_sale,'Smoke test complete');
