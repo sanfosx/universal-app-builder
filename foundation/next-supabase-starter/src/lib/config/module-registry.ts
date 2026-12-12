@@ -89,9 +89,10 @@ export const moduleRegistry = {
     id: "reservations",
     name: "Reservas y turnos",
     domain: "operations",
-    description: "Disponibilidad, agenda, reservas y reprogramaciones.",
-    status: "catalog",
+    description: "Agendas, recursos, disponibilidad, reservas, reprogramaciones y enlaces seguros para clientes.",
+    status: "available",
     audience: "both",
+    route: "/dashboard/reservations",
     dependencies: ["services"],
   },
   inventory: {
