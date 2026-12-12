@@ -73,7 +73,7 @@ create table public.reservations (
   updated_at timestamptz not null default now(),
   constraint reservations_valid_range check (ends_at > starts_at),
   foreign key (organization_id,service_id) references public.services(organization_id,id),
-  foreign key (organization_id,resource_id) references public.booking_resources(organization_id,id),
+  foreign key (organization_id,resource_id) references public.booking_resources(organization_id,id)
 );
 
 create table public.reservation_access_tokens (
