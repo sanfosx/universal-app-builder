@@ -90,6 +90,7 @@ export async function transitionOrder(formData: FormData) {
 
   revalidatePath("/dashboard/orders");
   revalidatePath("/portal/orders");
+  revalidatePath("/dashboard/sales");
   redirect(`/dashboard/orders?org=${input.organizationId}`);
 }
 
@@ -115,5 +116,6 @@ export async function updateOrderPaymentStatus(formData: FormData) {
 
   revalidatePath("/dashboard/orders");
   revalidatePath("/portal/orders");
+  revalidatePath("/dashboard/sales");
   redirect(`/dashboard/orders?org=${input.organizationId}`);
 }

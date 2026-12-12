@@ -12,7 +12,7 @@ type OrderItem = { id: string; order_id: string; product_name: string; variant_n
 type Order = {
   id: string; order_number: string; customer_name: string; customer_email: string | null;
   status: string; payment_status: string; fulfillment_type: string; total: number; currency: string;
-  created_at: string; notes: string | null; items: OrderItem[];
+  created_at: string; notes: string | null; items: OrderItem[]; hasSale: boolean;
 };
 
 const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm";
@@ -30,10 +30,10 @@ const nextStatuses: Record<string, string[]> = {
   ready: ["completed"],
 };
 
-export function OrdersManager({ organization, organizations, orders, customers, products, variants, canCreate, canUpdate, status, currency, error }: {
+export function OrdersManager({ organization, organizations, orders, customers, products, variants, canCreate, canUpdate, canReadSales, status, currency, error }: {
   organization: Organization; organizations: Organization[]; orders: Order[]; customers: Customer[];
   products: Product[]; variants: Variant[]; canCreate: boolean; canUpdate: boolean;
-  status: string; currency: string; error?: string;
+  status: string; currency: string; canReadSales: boolean; error?: string;
 }) {
   const router = useRouter();
   const [customerId, setCustomerId] = useState("");
@@ -113,7 +113,7 @@ export function OrdersManager({ organization, organizations, orders, customers, 
         {order.notes && <p className="mt-3 text-sm text-slate-600">Nota: {order.notes}</p>}
         {canUpdate && <div className="mt-4 flex flex-wrap items-end gap-3 border-t border-slate-100 pt-4">
           {(nextStatuses[order.status] ?? []).length > 0 && <form action={transitionOrder} className="flex flex-wrap items-end gap-2"><input type="hidden" name="organizationId" value={organization.id}/><input type="hidden" name="orderId" value={order.id}/><label className="grid gap-1 text-xs text-slate-500">Cambiar estado<select name="status" className={field}>{(nextStatuses[order.status] ?? []).map((next) => <option key={next} value={next}>{statusLabels[next]}</option>)}</select></label><button className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">Actualizar</button></form>}
-          <form action={updateOrderPaymentStatus} className="flex flex-wrap items-end gap-2"><input type="hidden" name="organizationId" value={organization.id}/><input type="hidden" name="orderId" value={order.id}/><label className="grid gap-1 text-xs text-slate-500">Estado de pago<select name="paymentStatus" defaultValue={order.payment_status} className={field}>{Object.entries(paymentLabels).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label><button className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">Guardar pago</button></form>
+          {order.hasSale ? <a href={`/dashboard/payments?org=${organization.id}`} className="text-sm font-semibold text-blue-700 hover:underline">Administrar pagos en el libro de pagos →</a> : canReadSales && <form action={updateOrderPaymentStatus} className="flex flex-wrap items-end gap-2"><input type="hidden" name="organizationId" value={organization.id}/><input type="hidden" name="orderId" value={order.id}/><label className="grid gap-1 text-xs text-slate-500">Estado de pago<select name="paymentStatus" defaultValue={order.payment_status} className={field}>{Object.entries(paymentLabels).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label><button className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">Guardar pago</button></form>}
         </div>}
       </article>)}
     </div>

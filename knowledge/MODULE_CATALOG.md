@@ -9,6 +9,10 @@ Los módulos son capacidades seleccionables, no funcionalidades obligatorias par
 | Ventas | Carrito, pedidos, ventas, presupuestos, cotizaciones, pagos |
 | Operaciones | Reservas, agenda, órdenes de trabajo, entregas, envíos |
 
+## Ventas y Pagos (implementación en validación)
+
+Ventas se emiten desde pedidos confirmados o en etapas posteriores y conservan snapshots comerciales de importes y artículos. El módulo permite anulación con controles de saldo y trazabilidad. Pagos mantiene un libro inmutable de cobros y reembolsos, soporta pagos parciales, estados pendientes y claves de idempotencia. La primera versión registra movimientos manuales; no procesa cobros online ni genera comprobantes fiscales. Ver `foundation/next-supabase-starter/docs/SALES_PAYMENTS.md`.
+
 ## Pedidos (implementación en validación)
 
 Pedidos por organización, con cliente, líneas de productos y variantes, snapshot de precios/impuestos/descuentos, estados operativos, consulta del cliente autenticado, auditoría de estados y control de stock al confirmar/cancelar. La primera versión no procesa pagos ni checkout público. Ver `foundation/next-supabase-starter/docs/ORDERS.md`.

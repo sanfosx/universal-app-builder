@@ -20,7 +20,8 @@
 - [x] Servicios y catálogo público.
 - [x] Reservas, agenda, disponibilidad y enlaces seguros.
 - [x] Pedidos: cabecera, artículos, estados, portal cliente y movimientos de stock vinculados a confirmación/cancelación.
-- [ ] Ventas, pagos integrados e inventario avanzado.
+- [x] Ventas y libro de pagos manual: emisión desde pedidos, snapshots, pagos parciales, reembolsos, idempotencia y auditoría.
+- [ ] Pasarelas de pago, webhooks, conciliación automática e inventario avanzado.
 - [ ] Notificaciones e integraciones externas.
 
 ## Fase 4 — Calidad y seguridad
@@ -52,4 +53,4 @@
 - [ ] Publicación estable 1.0.
 
 ## Siguiente prioridad
-Módulo Pedidos integrado tras migración, smoke test SQL, RLS, CI y preview READY. La prueba autenticada de navegador queda como verificación manual pendiente por Deployment Protection. Próxima etapa: Ventas y Pagos con libro de transacciones, conciliación y adaptadores de proveedores; no procesar cobros reales hasta configurar credenciales y webhooks.
+Pedidos integrado en `main` (PR #1); migración, smoke test SQL, RLS, CI y preview READY validados. Producción aún apunta al commit anterior porque Vercel bloqueó el nuevo deployment por cuota diaria; prueba autenticada de navegador pendiente por Deployment Protection. Ventas y libro de pagos manual implementados en `feature/sales-payments`; migración, smoke test SQL y CI validados. Preview bloqueado temporalmente por cuota diaria de Vercel (HTTP 402); E2E autenticado pendiente. Pasarelas online y webhooks requieren seleccionar proveedor y configurar credenciales.
