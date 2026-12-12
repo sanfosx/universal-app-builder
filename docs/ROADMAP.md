@@ -20,7 +20,8 @@
 - [x] Servicios y catálogo público.
 - [x] Reservas, agenda, disponibilidad y enlaces seguros.
 - [x] Pedidos: cabecera, artículos, estados, portal cliente y movimientos de stock vinculados a confirmación/cancelación.
-- [x] Ventas y libro de pagos manual: emisión desde pedidos, snapshots, pagos parciales, reembolsos, idempotencia y auditoría.\n- [ ] Pasarelas de pago, webhooks, conciliación automática e inventario avanzado.
+- [x] Ventas y libro de pagos manual: emisión desde pedidos, snapshots, pagos parciales, reembolsos, idempotencia y auditoría.
+- [ ] Pasarelas de pago, webhooks, conciliación automática e inventario avanzado.
 - [ ] Notificaciones e integraciones externas.
 
 ## Fase 4 — Calidad y seguridad
