@@ -11,7 +11,7 @@ export const productInputSchema = z.object({
   sku: optionalText(80),
   barcode: optionalText(80),
   price: z.coerce.number().finite().min(0).max(999999999999),
-  stockQuantity: z.string().trim().regex(/^\\d*$/, "Stock inválido.").max(9).optional().default(""),
+  stockQuantity: z.string().trim().regex(/^\d*$/, "Stock inválido.").max(9).optional().default(""),
   cost: z.union([z.coerce.number().finite().min(0).max(999999999999), z.literal("")]).optional().default(""),
   taxRate: z.coerce.number().finite().min(0).max(100),
   discountRate: z.coerce.number().finite().min(0).max(100),
