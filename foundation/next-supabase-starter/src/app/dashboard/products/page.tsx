@@ -4,6 +4,11 @@ import { createClient } from "@/lib/supabase/server";
 import { ProductsManager } from "./products-manager";
 
 type SearchParams = Promise<{ org?: string; q?: string; status?: string; category?: string }>;
+type VariantRow = {
+  id: string; product_id: string; name: string; sku: string | null;
+  attributes: Record<string, string>; price_override: number | null;
+  stock_quantity: number | null; is_active: boolean;
+};
 
 export default async function ProductsPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
@@ -49,15 +54,15 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
 
   const productRows = products ?? [];
   const productIds = productRows.map((product) => product.id);
-  const { data: variants } = productIds.length
-    ? await supabase.from("product_variants")
+  const variants: VariantRow[] = productIds.length
+    ? ((await supabase.from("product_variants")
         .select("id,product_id,name,sku,attributes,price_override,stock_quantity,is_active")
         .eq("organization_id", organization.id).in("product_id", productIds)
-        .eq("is_active", true).order("name")
-    : { data: [] };
+        .eq("is_active", true).order("name")).data ?? [])
+    : [];
 
-  const variantsByProduct = new Map<string, NonNullable<typeof variants>>();
-  for (const variant of variants ?? []) {
+  const variantsByProduct = new Map<string, VariantRow[]>();
+  for (const variant of variants) {
     const current = variantsByProduct.get(variant.product_id) ?? [];
     current.push(variant);
     variantsByProduct.set(variant.product_id, current);
