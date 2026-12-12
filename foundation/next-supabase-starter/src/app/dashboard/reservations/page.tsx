@@ -25,7 +25,7 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
   const canUpdate = await hasOrganizationPermission(organization.id, "reservations.update");
   const canManageAvailability = await hasOrganizationPermission(organization.id, "availability.manage");
 
-  const [{ data: reservations, error: reservationError }, { data: resources }, { data: rules }, { data: exceptions }] = await Promise.all([
+  const [{ data: reservations, error: reservationError }, { data: resources }, { data: rules }, { data: exceptions }, { data: audit }] = await Promise.all([
     (() => {
       let q = supabase.from("reservations").select("id,service_name,guest_name,guest_email,guest_phone,starts_at,ends_at,status,price,currency,resource_id,created_at")
         .eq("organization_id", organization.id).order("starts_at", { ascending: false }).limit(100);
@@ -36,10 +36,11 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
     supabase.from("booking_resources").select("id,name,resource_type,capacity,is_active,is_public").eq("organization_id", organization.id).order("name"),
     supabase.from("booking_availability_rules").select("id,resource_id,weekday,starts_at,ends_at,timezone,slot_interval_minutes,is_active").eq("organization_id", organization.id).eq("is_active", true).order("weekday").order("starts_at"),
     supabase.from("booking_availability_exceptions").select("id,resource_id,exception_date,starts_at,ends_at,is_available,reason").eq("organization_id", organization.id).gte("exception_date", new Date().toISOString().slice(0,10)).order("exception_date").limit(50),
+    supabase.from("reservation_audit_log").select("id,reservation_id,actor_type,action,old_values,new_values,created_at").eq("organization_id", organization.id).order("created_at", { ascending: false }).limit(30),
   ]);
 
   return <ReservationsManager organization={organization} organizations={organizations} reservations={reservations ?? []}
-    resources={resources ?? []} rules={rules ?? []} exceptions={exceptions ?? []}
+    resources={resources ?? []} rules={rules ?? []} exceptions={exceptions ?? []} audit={audit ?? []}
     canUpdate={canUpdate} canManageAvailability={canManageAvailability} status={params.status ?? ""}
     date={params.date ?? ""} currency={process.env.NEXT_PUBLIC_DEFAULT_CURRENCY ?? "ARS"}
     error={reservationError ? "No se pudieron cargar las reservas." : undefined} />;
