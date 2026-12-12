@@ -60,6 +60,7 @@ function parseProduct(formData: FormData) {
     sku: value(formData, "sku"),
     barcode: value(formData, "barcode"),
     price: value(formData, "price"),
+    stockQuantity: value(formData, "stockQuantity"),
     cost: value(formData, "cost"),
     taxRate: value(formData, "taxRate"),
     discountRate: value(formData, "discountRate"),
