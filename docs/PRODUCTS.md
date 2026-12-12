@@ -29,6 +29,7 @@
 4. `0019_secure_public_catalog_policy_helpers.sql`: funciones booleanas restringidas para políticas públicas compartidas.
 5. `0020_remove_legacy_services_org_policy.sql`: elimina una política redundante de organizaciones.
 6. `0021_move_public_catalog_helpers_private.sql`: mueve los predicados internos al esquema privado no expuesto por la API.
+7. `0022_allow_catalog_image_create_uploads.sql`: permite que el permiso de alta cargue imágenes al crear registros.
 
 ## Permisos
 
@@ -61,8 +62,8 @@ Proyecto dedicado: `osupgswxdsskeqgdvbjp`.
 
 ## Validación de código y despliegue
 
-- GitHub Actions run `48942437632`: lint, typecheck y build de producción completados correctamente con el código actual de la foundation.
-- Vercel deployment del commit `70675fae0d9acbecd8fbc5652a6ea7731b4b357a`: `READY`.
+- GitHub Actions run `48942535062`: lint, typecheck y build de producción completados correctamente con el código actual de la foundation.
+- Vercel deployment del commit `8f8b1a54437ee69b3c62eab349235fe5c5dc1b96`: `READY`.
 - No se ejecutó todavía una prueba E2E de navegador con una sesión real; la autorización se comprobó mediante consultas SQL con roles y claims simulados en transacciones aisladas.
 
 ## Criterios de aceptación
