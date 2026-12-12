@@ -127,7 +127,7 @@ for insert to authenticated
 with check (
   bucket_id = 'product-images'
   and (storage.foldername(name))[1] ~ '^[0-9a-f-]{36}$'
-  and public.has_organization_permission(((storage.foldername(name))[1])::uuid, 'products.update')
+  and public.has_organization_permission((case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}, 'products.update')
 );
 
 create policy product_images_org_update on storage.objects
@@ -149,4 +149,54 @@ using (
   bucket_id = 'product-images'
   and (storage.foldername(name))[1] ~ '^[0-9a-f-]{36}$'
   and public.has_organization_permission(((storage.foldername(name))[1])::uuid, 'products.update')
+);
+ then ((storage.foldername(name))[1])::uuid else null end), 'products.update')
+);
+
+create policy product_images_org_update on storage.objects
+for update to authenticated
+using (
+  bucket_id = 'product-images'
+  and (storage.foldername(name))[1] ~ '^[0-9a-f-]{36}$'
+  and public.has_organization_permission((case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}, 'products.update')
+)
+with check (
+  bucket_id = 'product-images'
+  and (storage.foldername(name))[1] ~ '^[0-9a-f-]{36}$'
+  and public.has_organization_permission(((storage.foldername(name))[1])::uuid, 'products.update')
+);
+
+create policy product_images_org_delete on storage.objects
+for delete to authenticated
+using (
+  bucket_id = 'product-images'
+  and (storage.foldername(name))[1] ~ '^[0-9a-f-]{36}$'
+  and public.has_organization_permission(((storage.foldername(name))[1])::uuid, 'products.update')
+);
+ then ((storage.foldername(name))[1])::uuid else null end), 'products.update')
+)
+with check (
+  bucket_id = 'product-images'
+  and (storage.foldername(name))[1] ~ '^[0-9a-f-]{36}$'
+  and public.has_organization_permission((case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}, 'products.update')
+);
+
+create policy product_images_org_delete on storage.objects
+for delete to authenticated
+using (
+  bucket_id = 'product-images'
+  and (storage.foldername(name))[1] ~ '^[0-9a-f-]{36}$'
+  and public.has_organization_permission(((storage.foldername(name))[1])::uuid, 'products.update')
+);
+ then ((storage.foldername(name))[1])::uuid else null end), 'products.update')
+);
+
+create policy product_images_org_delete on storage.objects
+for delete to authenticated
+using (
+  bucket_id = 'product-images'
+  and (storage.foldername(name))[1] ~ '^[0-9a-f-]{36}$'
+  and public.has_organization_permission((case when (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}, 'products.update')
+);
+ then ((storage.foldername(name))[1])::uuid else null end), 'products.update')
 );
