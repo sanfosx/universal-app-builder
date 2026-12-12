@@ -84,7 +84,7 @@ create table public.inventory_movements (
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
   foreign key (organization_id, order_id)
-    references public.orders(organization_id, id) on delete set null
+    references public.orders(organization_id, id) on delete restrict
 );
 
 create index orders_org_created_idx on public.orders(organization_id, created_at desc);
@@ -128,7 +128,7 @@ for select to authenticated
 using (
   exists (
     select 1 from public.orders o
-    where o.id = order_id and o.organization_id = organization_id
+    where o.id = order_items.order_id and o.organization_id = order_items.organization_id
       and (
         public.has_organization_permission(o.organization_id, 'orders.read')
         or o.customer_user_id = (select auth.uid())
