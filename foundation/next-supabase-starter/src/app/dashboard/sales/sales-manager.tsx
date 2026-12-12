@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { issueSale, voidSale } from "./actions";
 
 type Organization = { id: string; name: string };
-type OrderOption = { id: string; order_number: string; customer_name: string; status: string; total: number; currency: string };
+type OrderOption = { id: string; order_number: string; customer_name: string; status: string; total: number; currency: string; created_at: string };
 type Sale = {
   id: string; sale_number: string; order_id: string | null; customer_name: string;
   customer_email: string | null; status: string; total: number; currency: string;
