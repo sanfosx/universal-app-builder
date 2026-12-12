@@ -19,7 +19,9 @@
 
 ## Migración
 
-- `supabase/migrations/0018_services_module.sql`
+- `supabase/migrations/0018_services_module.sql`: tablas, RBAC, RLS, Storage y catálogo público.
+- `0019_secure_public_catalog_policy_helpers.sql`: funciones booleanas seguras para las políticas públicas de organizaciones y categorías.
+- `0020_remove_legacy_services_org_policy.sql`: elimina una política redundante que requería permisos de tabla completos.
 
 ## Permisos
 
@@ -44,4 +46,6 @@ Owner/admin heredan permisos; otros roles requieren asignación explícita. Las 
 - Owner: 3 servicios visibles.
 - Anon: 2 servicios publicados visibles.
 - Usuario externo: no puede ver borradores.
-- La validación de CI y el despliegue de la interfaz administrativa y catálogo público siguen pendientes antes de marcar el módulo como disponible.
+- GitHub Actions del commit `9fb1f0d70daaf88abadcc842633167fca26e0a73`: lint, typecheck y build de producción completados correctamente.
+- Vercel: deployment `READY` para ese commit.
+- La validación de los cambios de políticas SQL se realizó directamente en Supabase; la publicación de la última revisión aún se está propagando.
