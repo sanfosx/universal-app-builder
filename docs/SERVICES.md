@@ -49,6 +49,7 @@ Owner/admin heredan permisos; otros roles requieren asignación explícita. Las 
 - Datos demo: 2 categorías, 3 servicios y 2 servicios publicados.
 - Owner: 3 servicios visibles.
 - Anon: 2 servicios publicados visibles.
-- Usuario externo: no puede ver borradores.
+- Usuario externo: ve solo 2 servicios publicados; no puede ver borradores.
+- Smoke test SQL ejecutable: `supabase/tests/catalog_rls_smoke.sql`; ejecutado correctamente con roles `authenticated` y `anon` dentro de una transacción con rollback.
 - GitHub Actions run `48942535062`: lint, typecheck y build de producción completados correctamente.
 - Vercel deployment del commit `8f8b1a54437ee69b3c62eab349235fe5c5dc1b96`: `READY`.
