@@ -52,4 +52,4 @@
 - [ ] Publicación estable 1.0.
 
 ## Siguiente prioridad
-Módulo Pedidos implementado en rama de trabajo. Migración, smoke test SQL y CI validados; pendiente preview de Vercel y prueba funcional en navegador antes de fusionar. Después: Ventas y pagos integrados.
+Módulo Pedidos integrado tras migración, smoke test SQL, RLS, CI y preview READY. La prueba autenticada de navegador queda como verificación manual pendiente por Deployment Protection. Próxima etapa: Ventas y Pagos con libro de transacciones, conciliación y adaptadores de proveedores; no procesar cobros reales hasta configurar credenciales y webhooks.
