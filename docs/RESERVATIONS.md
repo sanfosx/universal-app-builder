@@ -32,6 +32,7 @@ Disponible en la foundation. La interfaz administrativa y el flujo público est�
 - `0027_reservation_state_machine.sql`: transiciones válidas y prevención de auditoría duplicada.
 - `0028_enforce_shared_resource_capacity.sql`: control atómico de capacidad del recurso.
 - `0029_reservation_token_and_capacity_fixes.sql`: preservación de estado confirmado al reprogramar, lectura posterior a revocación y capacidad compartida entre servicios.
+- `0030_reservation_audit_read_policy.sql`: lectura del historial de auditoría para personal autorizado.
 
 ## Permisos
 - `reservations.read`
@@ -51,6 +52,7 @@ Owner/admin heredan todos los permisos de la organización. El rol staff recibe 
 - Advisory locks y trigger de capacidad compartida protegen contra solicitudes simultáneas.
 - Las transiciones de estado se validan en PostgreSQL.
 - Datos de auditoría no se exponen al rol anónimo.
+- Las RPC públicas de creación, consulta de disponibilidad y gestión por token son endpoints intencionales, limitados por validación de servicio/agenda/capacidad y token secreto; no conceden lectura general de las tablas privadas.
 
 ## Validaciones ejecutadas
 - Migraciones 0023–0029 aplicadas al proyecto Supabase dedicado.
@@ -60,6 +62,7 @@ Owner/admin heredan todos los permisos de la organización. El rol staff recibe 
 - Reprogramación de reserva confirmada: conservó el estado confirmado.
 - Cancelación por token: revocó el token de gestión y conservó una vista de solo lectura del estado cancelado.
 - Auditoría: tres eventos esperados (creación, reprogramación y cancelación).
+- RPC públicas ejecutadas con rol `anon`: consulta de slots, creación, consulta por token y cancelación.
 - Pruebas ejecutadas dentro de transacciones con rollback; no dejaron reservas, reglas ni recursos de prueba en producción.
 
 ## Configuración necesaria antes de recibir reservas
