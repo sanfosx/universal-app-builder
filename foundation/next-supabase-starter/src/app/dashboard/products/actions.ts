@@ -40,6 +40,7 @@ function toRecord(input: ReturnType<typeof productInputSchema.parse>) {
     sku: input.sku || null,
     barcode: input.barcode || null,
     price: input.price,
+    stock_quantity: input.stockQuantity === "" ? null : Number(input.stockQuantity),
     cost: input.cost === "" ? null : input.cost,
     tax_rate: input.taxRate,
     discount_rate: input.discountRate,
