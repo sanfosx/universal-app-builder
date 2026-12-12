@@ -60,8 +60,8 @@ Proyecto dedicado: `osupgswxdsskeqgdvbjp`.
 
 ## Validación de código y despliegue
 
-- GitHub Actions: lint, typecheck y build de producción completados correctamente en el commit `8e8551bea16616245fc940ffd6521b1e825e015e`.
-- Los cambios posteriores alinean el botón de archivado con el permiso de actualización y eliminan el permiso de borrado no utilizado; deben pasar la siguiente ejecución de CI antes de considerar cerrada la entrega.
+- GitHub Actions run `48942437632`: lint, typecheck y build de producción completados correctamente con el código actual de la foundation.
+- Vercel deployment del commit `70675fae0d9acbecd8fbc5652a6ea7731b4b357a`: `READY`.
 - No se ejecutó todavía una prueba E2E de navegador con una sesión real; la autorización se comprobó mediante consultas SQL con roles y claims simulados en transacciones aisladas.
 
 ## Criterios de aceptación
