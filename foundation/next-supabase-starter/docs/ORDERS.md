@@ -35,7 +35,7 @@ Los artículos de un pedido conservan los datos y precios originales aunque el c
 4. La transición a `confirmed` bloquea las filas de stock y descuenta cantidades dentro de la misma transacción. Si falta stock, se rechaza toda la operación.
 5. Cancelar un pedido confirmado devuelve las cantidades descontadas y genera movimientos compensatorios.
 6. Una vez en preparación, el pedido no se puede cancelar mediante la máquina de estados inicial.
-7. Los estados de pago son registros manuales/informativos. No procesan cobros ni sustituyen una integración de pagos.
+7. Antes de emitir una venta, el estado de pago del pedido puede registrarse manualmente como dato informativo. Después de emitir la venta, el libro de pagos pasa a ser la fuente de verdad y sincroniza automáticamente `orders.payment_status`; la actualización manual queda bloqueada para ese pedido. Ningún estado procesa cobros por sí mismo.
 8. El acceso del cliente requiere una cuenta autenticada vinculada a su ficha mediante `customers.linked_user_id`.
 
 ## Permisos
