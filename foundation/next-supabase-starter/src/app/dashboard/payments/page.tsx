@@ -41,8 +41,9 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Sea
   const payments = (paymentRows ?? []) as PaymentRow[];
   const summaryBySale = new Map(summaries.map((row)=>[row.sale_id,row]));
   const salesData = sales.map((sale)=>({ ...sale, summary: summaryBySale.get(sale.id) ?? {net_paid:0,balance_due:sale.total,payment_status:"unpaid"}, idempotencyKey:randomUUID() }));
-  const saleFilter = salesData.some((sale)=>sale.id===params.sale) ? params.sale! : "";
-  const filteredSales = saleFilter ? salesData.filter((sale)=>sale.id===saleFilter) : salesData;
+  const activeSales = salesData.filter((sale)=>sale.status==="issued");
+  const saleFilter = activeSales.some((sale)=>sale.id===params.sale) ? params.sale! : "";
+  const filteredSales = saleFilter ? activeSales.filter((sale)=>sale.id===saleFilter) : activeSales;
   const salesById = new Map(sales.map((sale)=>[sale.id,sale]));
 
   return <PaymentsManager organization={organization} organizations={organizations} sales={filteredSales}
