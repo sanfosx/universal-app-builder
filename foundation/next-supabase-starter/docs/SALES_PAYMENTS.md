@@ -77,7 +77,8 @@ Las pasarelas requieren seleccionar proveedor, configurar credenciales como secr
 - Migración `sales_payments_module` aplicada al proyecto Supabase dedicado.
 - Cuatro tablas con RLS y políticas de lectura.
 - RPC de emisión, anulación, registro y transición de pago: ejecución denegada a `anon` y permitida a `authenticated`.
-- Smoke test SQL con rollback: emisión idempotente, snapshots, pagos parciales, aprobación de pendientes, reembolsos, resumen de saldo, sincronización del estado de pago del pedido, bloqueo de actualización manual, anulación y rollback de stock.
+- `sales_payments_smoke.sql` con rollback: emisión idempotente, snapshots, pagos parciales, pago total, aprobación de pendientes, reembolsos, resumen de saldo, sincronización del estado de pago del pedido, bloqueo de actualización manual, anulación y rollback de stock.
+- `sales_payments_rls_smoke.sql`: identidad no miembro sin acceso a filas; escrituras directas y RPC anónimas denegadas.
 - Prueba RLS con identidad no miembro: cero filas visibles en ventas, artículos, pagos y vista de resumen.
 - Los tests no dejaron ventas ni pagos persistidos.
 - GitHub Actions run `48961466605`: lint, typecheck y build de producción correctos.
