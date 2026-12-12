@@ -52,4 +52,4 @@
 - [ ] Publicación estable 1.0.
 
 ## Siguiente prioridad
-Módulo Pedidos, integrado con clientes, productos, stock, estados, pagos y portal del cliente. Después: Ventas y pagos.
+Módulo Pedidos implementado en rama de trabajo. Próximo paso: validar CI, pruebas SQL y despliegue antes de fusionar. Después: Ventas y pagos integrados.
