@@ -31,7 +31,7 @@ export async function createPublicReservation(formData: FormData) {
   });
   const token = randomBytes(32).toString("base64url");
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("create_public_reservation", {
+  const { error } = await supabase.rpc("create_public_reservation", {
     p_organization_slug:input.organizationSlug, p_service_id:input.serviceId,
     p_resource_id:input.resourceId || null, p_local_start:input.localStart.replace("T"," "),
     p_timezone:businessConfig.locale.timezone, p_guest_name:input.guestName,
