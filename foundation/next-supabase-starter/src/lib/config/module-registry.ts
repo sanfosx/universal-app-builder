@@ -61,9 +61,10 @@ export const moduleRegistry = {
     id: "services",
     name: "Servicios",
     domain: "commercial",
-    description: "Servicios, tarifas, duración y condiciones.",
+    description: "Catálogo de servicios, tarifas, duración, buffers, capacidad, turnos y publicación.",
     status: "catalog",
     audience: "both",
+    route: "/dashboard/services",
     dependencies: [],
   },
   orders: {
